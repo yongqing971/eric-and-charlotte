@@ -35,31 +35,13 @@ header.hero .dates{margin-top:12px;font-size:14px;color:var(--sub);opacity:.9}
 section{padding:34px 0 6px}
 h2{font-size:21px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:7px;height:21px;border-radius:4px;background:var(--rose)}
-.cards2{grid-template-columns:1fr 1fr}
-.pcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-.pcard.me{border-top:3px solid var(--violet)}
-.pcard.her{border-top:3px solid var(--rose)}
-.pcard h3{font-size:18px}
-.pcard .alias{color:var(--sub);font-size:13px;margin-bottom:10px}
-.pcard ul{list-style:none}
-.pcard li{font-size:14px;padding:3px 0}
-.phase{position:relative;padding-left:26px;margin-bottom:16px}
+.phase{position:relative;padding-left:26px;margin-bottom:18px}
 .phase::before{content:"";position:absolute;left:7px;top:6px;bottom:-12px;width:2px;background:var(--line)}
 .phase:last-child::before{display:none}
 .phase::after{content:"";position:absolute;left:2px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--rose-soft)}
-.phase h3{font-size:16px}
-.phase .range{color:var(--sub);font-size:13px;margin:2px 0}
-.phase p{font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:6px 13px;font-size:13px;color:var(--sub);cursor:pointer}
-.chip.active{background:var(--rose);color:#fff;border-color:var(--rose)}
-.evlist{display:grid;gap:10px}
-.ev{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;display:flex;gap:14px}
-.ev .dot{flex:0 0 8px;height:8px;border-radius:50%;margin-top:9px;background:var(--rose)}
-.ev .body{flex:1}
-.ev .date{font-size:12px;color:var(--sub)}
-.ev .title{font-size:15px;margin:2px 0 4px;font-weight:600}
-.ev .text{font-size:14px;color:var(--ink);opacity:.9}
+.phase .date{color:var(--rose);font-size:13px;font-weight:600;letter-spacing:.04em}
+.phase h3{font-size:16px;margin:1px 0 3px}
+.phase p{font-size:14px;opacity:.9}
 .fategrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fate{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:12px 16px;font-size:14px}
 .fate::before{content:"·";color:var(--rose);font-weight:700;margin-right:8px}
@@ -72,15 +54,15 @@ footer{padding:34px 0 50px;text-align:center;color:var(--sub);font-size:12px}
 footer p{margin:3px 0}
 @media(max-width:640px){
   .stats{grid-template-columns:repeat(2,1fr)}
-  .cards2,.fategrid{grid-template-columns:1fr}
+  .fategrid{grid-template-columns:1fr}
   header.hero h1{font-size:25px}
 }
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#overview">概览</a><a href="#profile">我们</a><a href="#phases">阶段</a>
-  <a href="#timeline">时间线</a><a href="#fates">共同点</a><a href="#future">以后</a>
+  <a href="#overview">概览</a><a href="#milestones">关系阶段</a>
+  <a href="#fates">共同点</a><a href="#future">以后</a>
 </div></nav>
 
 <header class="hero" id="overview"><div class="wrap">
@@ -88,22 +70,12 @@ footer p{margin:3px 0}
   <p class="en">Our Story</p>
   <p class="tag">两个隔着几千公里的人，把日子过成了共同的时间。</p>
   <p class="dates">2026.09.02 相遇　·　2026.10.08 在一起　·　2026.12.22 第一次见面</p>
-  <div class="grid stats"><div class="stat"><div class="num" data-live="metDays">—</div><div class="lbl">已经相识</div><div class="lbl-en">Days since we met</div></div><div class="stat"><div class="num" data-live="togetherDays">—</div><div class="lbl">在一起</div><div class="lbl-en">Days together</div></div><div class="stat"><div class="num" data-live="toMeet">—</div><div class="lbl">距离第一次见面</div><div class="lbl-en">Days until we meet</div></div><div class="stat"><div class="num" data-messages>57,063</div><div class="lbl">条消息</div><div class="lbl-en">Messages</div></div><div class="stat"><div class="num">21</div><div class="lbl">个记录下来的瞬间</div><div class="lbl-en">Moments</div></div><div class="stat"><div class="num">2</div><div class="lbl">座城市</div><div class="lbl-en">Cities</div></div></div>
+  <div class="grid stats"><div class="stat"><div class="num" data-live="metDays">—</div><div class="lbl">已经相识</div><div class="lbl-en">Days since we met</div></div><div class="stat"><div class="num" data-live="togetherDays">—</div><div class="lbl">在一起</div><div class="lbl-en">Days together</div></div><div class="stat"><div class="num" data-live="toMeet">—</div><div class="lbl">距离第一次见面</div><div class="lbl-en">Days until we meet</div></div><div class="stat"><div class="num" data-messages>57,521</div><div class="lbl">条消息</div><div class="lbl-en">Messages</div></div><div class="stat"><div class="num">7</div><div class="lbl">个重要节点</div><div class="lbl-en">Milestones</div></div><div class="stat"><div class="num">2</div><div class="lbl">座城市</div><div class="lbl-en">Cities</div></div></div>
   <div class="banner" id="stale">数据已经有几天没刷新了，数字可能不是最新的。</div>
 </div></header>
 
-<section id="profile"><div class="wrap">
-  <h2>我们</h2><div class="grid cards2"><div class="pcard me"><h3>Eric</h3><div class="alias">IT engineer · 中国南方</div><ul><li>做技术，习惯把问题拆开一件件解决。</li><li>早起、跑步、写代码，生活简单。</li><li>喜欢把重要的事记下来。</li></ul></div><div class="pcard her"><h3>Charlotte</h3><div class="alias">Teacher · 越南</div><ul><li>教英语，也教中文。</li><li>喜欢做饭，一桌菜能一个人做完。</li><li>认真、直接，想到什么就说什么。</li></ul></div></div>
-</div></section>
-
-<section id="phases"><div class="wrap">
-  <h2>关系阶段</h2><div class="phase"><h3>一 · 相遇</h3><div class="range">2026.09</div><p>语言交换软件上的一条消息。她说那是直觉。</p></div><div class="phase"><h3>二 · 靠近</h3><div class="range">2026.09 – 10</div><p>第一句「我爱你」，一趟日本旅行，和一次隔着屏幕的表白。</p></div><div class="phase"><h3>三 · 确定</h3><div class="range">2026.10 上旬</div><p>一次放鸽子，一场差点结束的对话，和一句「你愿意和我在一起吗」。</p></div><div class="phase"><h3>四 · 热恋</h3><div class="range">2026.10 中下旬</div><p>互称老公老婆，第一次送花，一个属于她的节日，和一部看了整晚的电影。</p></div><div class="phase"><h3>五 · 磨合</h3><div class="range">2026.10 末 – 11</div><p>距离带来的不安，和一次次把话说开。</p></div><div class="phase"><h3>六 · 日常</h3><div class="range">2026.11</div><p>修电脑、共享歌单、一杯半糖的蜜桃茶。</p></div><div class="phase"><h3>七 · 奔现</h3><div class="range">2026.12</div><p>机票、签证、倒计时。第一次见面定在十二月下旬。</p></div>
-</div></section>
-
-<section id="timeline"><div class="wrap">
-  <h2>时间线</h2>
-  <div class="chips"><button class="chip active" data-f="all">全部</button><button class="chip" data-f="milestone">里程碑</button><button class="chip" data-f="daily">日常</button><button class="chip" data-f="gift">礼物</button><button class="chip" data-f="conflict">小矛盾</button><button class="chip" data-f="idea">想法</button><button class="chip" data-f="promise">承诺</button></div>
-  <div class="evlist" id="evList"><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-09-02</div><div class="title">她先开了口</div><div class="text">下午四点半，一个越南女孩在语言交换软件上给一个中国男生发了第一条消息。后来她说，那是直觉。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-09-20</div><div class="title">折腾一个月，终于加上好友</div><div class="text">她为了加上他的联系方式，把软件删了又装、装了又删，前前后后十几次。整整一个月。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-09-25</div><div class="title">第一句「我爱你」</div><div class="text">深夜十一点，她用中文说了「我爱你」。前面还引了夏目漱石的「月色真美」。</div></div></div><div class="ev" data-type="daily"><div class="dot"></div><div class="body"><div class="date">2026-09-28</div><div class="title">她去了日本</div><div class="text">五天，四座城。她在浅草寺淋了雨，说东京比想象中冷清。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-10-03</div><div class="title">隔着屏幕，互相表白</div><div class="text">她问：你对我，是哪种喜欢？他说：喜欢。她说：我对你也有异性之间的心动。</div></div></div><div class="ev" data-type="conflict"><div class="dot"></div><div class="body"><div class="date">2026-10-06</div><div class="title">第一次放鸽子</div><div class="text">他答应了晚上打电话，却因为太困睡着了。她等到 20:41，只小声抱怨了一句。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-10-08</div><div class="title">「你愿意和我在一起吗」</div><div class="text">那天早上她说过，以后还是不要再聊了。下午四点二十四分，两个人还是在一起了。</div></div></div><div class="ev" data-type="promise"><div class="dot"></div><div class="body"><div class="date">2026-10-09</div><div class="title">她说：我是认真的</div><div class="text">不是随便聊聊。她把话说得很直：我想认真地走下去。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-10-12</div><div class="title">开始互称老公老婆</div><div class="text">她问：为什么只叫我宝贝，不叫老婆？他愣了几秒，然后连叫了三声。</div></div></div><div class="ev" data-type="daily"><div class="dot"></div><div class="body"><div class="date">2026-10-13</div><div class="title">二十人份的一桌菜</div><div class="text">她一个人站了三个小时，做了一桌够二十个人吃的饭。他隔着屏幕看，说下次我来洗碗。</div></div></div><div class="ev" data-type="gift"><div class="dot"></div><div class="body"><div class="date">2026-10-18</div><div class="title">第一次把花送到她的城市</div><div class="text">算好她补课的时间，让花在课间送到。她说：自从有了你，我对学生都没以前那么严厉了。</div></div></div><div class="ev" data-type="gift"><div class="dot"></div><div class="body"><div class="date">2026-10-20</div><div class="title">一个属于她的节日</div><div class="text">越南妇女节。他送了花和一个宝宝蓝色的蛋糕。她说：虽然你不能在我身边，但你的爱从来没有缺席。</div></div></div><div class="ev" data-type="idea"><div class="dot"></div><div class="body"><div class="date">2026-10-23</div><div class="title">一起看《肖申克的救赎》</div><div class="text">她看完问了一句：制度到底是在改造人，还是在摧毁人？那天他们聊到很晚。</div></div></div><div class="ev" data-type="daily"><div class="dot"></div><div class="body"><div class="date">2026-10-24</div><div class="title">一杯半糖的蜜桃茶</div><div class="text">她随口说想喝。他下了两杯，一杯加奶。她收到的时候哭了，说我的男人把两款都点了。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-10-25</div><div class="title">把见面提前到圣诞</div><div class="text">她说：如果你爱我，你就会来。他说：好。那天晚上，倒计时开始了。</div></div></div><div class="ev" data-type="daily"><div class="dot"></div><div class="body"><div class="date">2026-11-02</div><div class="title">隔着几千公里修电脑</div><div class="text">她的 MacBook 亮度键十次里有三次按不下去，已经持续两周。她发来照片和录屏，他隔着屏幕一步步带她排查。一个小时后她自己反应过来——是 macOS 太久没更新，当场升了级。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-11-08</div><div class="title">在一起满月</div><div class="text">第三十天。她发来一张截图，说：我们居然已经聊了这么多。</div></div></div><div class="ev" data-type="daily"><div class="dot"></div><div class="body"><div class="date">2026-11-09</div><div class="title">共用一份歌单</div><div class="text">她第一次把音乐账号分享给他。两个人开始在同一份歌单里，听见对方今天的心情。</div></div></div><div class="ev" data-type="gift"><div class="dot"></div><div class="body"><div class="date">2026-11-22</div><div class="title">绣了一个多月的「爱」字</div><div class="text">她拆了十五次，才把那个字绣好。寄到的时候，背面还留着线头。</div></div></div><div class="ev" data-type="idea"><div class="dot"></div><div class="body"><div class="date">2026-11-27</div><div class="title">他说不知道自己要去哪</div><div class="text">她没有给建议，只说：你才二十几岁，慢慢来。我在。</div></div></div><div class="ev" data-type="milestone"><div class="dot"></div><div class="body"><div class="date">2026-12-22</div><div class="title">第一次见面</div><div class="text">十二月下旬，越南。认识的第一百一十二天，他们终于站在同一片空气里。</div></div></div></div>
+<section id="milestones"><div class="wrap">
+  <h2>关系阶段</h2><div class="phase"><div class="date">2026.09.02</div><h3>相遇</h3><p>下午四点半，她在语言交换软件上先发来第一条消息。后来她说，那是直觉。</p></div><div class="phase"><div class="date">2026.09.20</div><h3>加上好友</h3><p>折腾了整整一个月，删了又装十几次，终于加上了彼此的联系方式。</p></div><div class="phase"><div class="date">2026.09.25</div><h3>第一句「我爱你」</h3><p>深夜十一点，她用中文说了「我爱你」。前面还引了夏目漱石的「月色真美」。</p></div><div class="phase"><div class="date">2026.10.08</div><h3>第一次语音通话</h3><p>下午三点四十八分，她连发语音说想听听他的声音。他跑去地库，两个人第一次通话，聊了十六分钟。</p></div><div class="phase"><div class="date">2026.10.08</div><h3>确定关系</h3><p>下午四点二十四分，她问「你愿意和我在一起吗」，他答「我愿意」。</p></div><div class="phase"><div class="date">2026.12.15</div><h3>第一次视频通话</h3><p>晚上十点四十七分，她打来视频，带他看夜晚的海和满天的星星，聊了二十分钟。</p></div><div class="phase"><div class="date">2026.12.22</div><h3>第一次见面</h3><p>认识的第一百一十二天，在越南，他们终于站在同一片空气里。</p></div>
 </div></section>
 
 <section id="fates"><div class="wrap">
@@ -170,18 +142,6 @@ footer p{margin:3px 0}
       }
     })
     .catch(function(){});
-
-  var chips = document.querySelectorAll('.chip');
-  chips.forEach(function(c){
-    c.addEventListener('click', function(){
-      chips.forEach(function(x){ x.classList.remove('active'); });
-      c.classList.add('active');
-      var f = c.getAttribute('data-f');
-      document.querySelectorAll('#evList .ev').forEach(function(e){
-        e.style.display = (f === 'all' || e.getAttribute('data-type') === f) ? '' : 'none';
-      });
-    });
-  });
 })();
 </script>
 </body>
