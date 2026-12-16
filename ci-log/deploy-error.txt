@@ -1,0 +1,9 @@
+run_id=49838723383
+===== /tmp/logs/0_deploy.txt =====
+2026-12-16T15:54:08.6170801Z ##[error]Fetching artifact metadata failed. Is githubstatus.com reporting issues with API requests, Pages, or Actions? Please re-run the deployment at a later time.
+2026-12-16T15:54:08.7538296Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
+2026-12-16T15:54:08.7542668Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
+===== /tmp/logs/deploy/6_Deploy.txt =====
+2026-12-16T15:54:08.6170712Z ##[error]Fetching artifact metadata failed. Is githubstatus.com reporting issues with API requests, Pages, or Actions? Please re-run the deployment at a later time.
+2026-12-16T15:54:08.7538253Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
+2026-12-16T15:54:08.7542661Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
