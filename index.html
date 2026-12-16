@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<title>Eric &amp; Charlotte · Our Story</title>
+<title>Eric &amp; Charlotte · 我们的故事 Our Story</title>
 <style>
 :root{
   --bg:#fdf7f5; --card:#fff; --ink:#3a2f33; --sub:#8a7a80; --line:#f0ddd8;
@@ -19,13 +19,15 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 nav{position:sticky;top:0;z-index:20;background:rgba(253,247,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px}
 nav a{white-space:nowrap;text-decoration:none;color:var(--sub);font-size:14px;padding:6px 12px;border-radius:20px}
+nav a .nav-en{font-size:11px;opacity:.62;margin-left:4px;letter-spacing:.02em}
 nav a:hover{color:var(--rose);background:var(--rose-soft)}
 header.hero{padding:52px 0 28px;text-align:center}
 header.hero h1{font-size:31px;letter-spacing:1px}
 header.hero .names{color:var(--rose);font-weight:700}
 header.hero .en{color:var(--sub);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:10px;opacity:.7}
 header.hero .tag{margin-top:14px;font-size:15px;color:var(--sub)}
-header.hero .dates{margin-top:12px;font-size:14px;color:var(--sub);opacity:.9}
+header.hero .dates{margin-top:12px;font-size:13.5px;color:var(--sub);opacity:.9;line-height:1.9}
+.en-sub{display:block;color:var(--sub);font-size:.86em;line-height:1.55;margin-top:3px;font-weight:400;letter-spacing:.01em;opacity:.88}
 .grid{display:grid;gap:12px}
 .stats{grid-template-columns:repeat(3,1fr);margin-top:26px}
 .stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 12px;text-align:center}
@@ -33,62 +35,73 @@ header.hero .dates{margin-top:12px;font-size:14px;color:var(--sub);opacity:.9}
 .stat .lbl{font-size:13px;color:var(--sub);margin-top:4px}
 .stat .lbl-en{font-size:10px;color:var(--sub);margin-top:1px;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
 section{padding:34px 0 6px}
-h2{font-size:21px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:7px;height:21px;border-radius:4px;background:var(--rose)}
+h2{font-size:21px;margin-bottom:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2::before{content:"";width:7px;height:21px;border-radius:4px;background:var(--rose);align-self:center}
+h2 .h2-en{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.03em;opacity:.8}
 .phase{position:relative;padding-left:26px;margin-bottom:18px}
 .phase::before{content:"";position:absolute;left:7px;top:6px;bottom:-12px;width:2px;background:var(--line)}
 .phase:last-child::before{display:none}
 .phase::after{content:"";position:absolute;left:2px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--rose-soft)}
 .phase .date{color:var(--rose);font-size:13px;font-weight:600;letter-spacing:.04em}
 .phase h3{font-size:16px;margin:1px 0 3px}
+.phase h3 .en-inline{font-size:12px;color:var(--sub);font-weight:500;margin-left:6px;letter-spacing:.02em;opacity:.8}
 .phase p{font-size:14px;opacity:.9}
+.phase p.en-sub{font-size:13px;margin-top:2px;opacity:.8}
 .fategrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fate{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:12px 16px;font-size:14px}
 .fate::before{content:"·";color:var(--rose);font-weight:700;margin-right:8px}
+.fate .en-sub{font-size:12px;margin-top:2px;opacity:.8}
 .fut{display:grid;gap:10px}
 .fut .item{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
 .fut .tag2{display:inline-block;background:var(--rose-soft);color:var(--rose);font-size:12px;padding:2px 10px;border-radius:10px;margin-bottom:6px}
+.fut .tag2 .tag-en{font-size:10.5px;opacity:.72;margin-left:4px;font-weight:500}
 .fut .item p{font-size:14px}
+.fut .item p.en-sub{font-size:13px;margin-top:2px;opacity:.8}
 .banner{display:none;background:#fff6e0;border:1px solid #f0d79a;color:#8a6a1f;border-radius:12px;padding:10px 14px;font-size:13px;margin-top:16px}
+.banner .en-sub{font-size:12px;color:#8a6a1f;opacity:.85}
 footer{padding:34px 0 50px;text-align:center;color:var(--sub);font-size:12px}
 footer p{margin:3px 0}
+footer .en-sub{font-size:11.5px;margin-top:1px;opacity:.78}
 @media(max-width:640px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .fategrid{grid-template-columns:1fr}
   header.hero h1{font-size:25px}
+  header.hero .dates{font-size:12.5px}
 }
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#overview">概览</a><a href="#milestones">关系阶段</a>
-  <a href="#fates">共同点</a><a href="#future">以后</a>
+  <a href="#overview">概览<span class="nav-en">Overview</span></a>
+  <a href="#milestones">关系阶段<span class="nav-en">Milestones</span></a>
+  <a href="#fates">共同点<span class="nav-en">What We Share</span></a>
+  <a href="#future">以后<span class="nav-en">What's Next</span></a>
 </div></nav>
 
 <header class="hero" id="overview"><div class="wrap">
   <h1><span class="names">Eric &amp; Charlotte</span></h1>
-  <p class="en">Our Story</p>
-  <p class="tag">两个隔着几千公里的人，把日子过成了共同的时间。</p>
-  <p class="dates">2026.09.02 相遇　·　2026.10.08 在一起　·　2026.12.22 第一次见面</p>
+  <p class="en">我们的故事 · Our Story</p>
+  <p class="tag">两个隔着几千公里的人，把日子过成了共同的时间。<span class="en-sub">Two people thousands of kilometers apart, turning their days into a shared time.</span></p>
+  <p class="dates">2026.09.02 相遇 Met　·　2026.10.08 在一起 Together　·　2026.12.22 第一次见面 First Meet</p>
   <div class="grid stats"><div class="stat"><div class="num" data-live="metDays">—</div><div class="lbl">已经相识</div><div class="lbl-en">Days since we met</div></div><div class="stat"><div class="num" data-live="togetherDays">—</div><div class="lbl">在一起</div><div class="lbl-en">Days together</div></div><div class="stat"><div class="num" data-live="toMeet">—</div><div class="lbl">距离第一次见面</div><div class="lbl-en">Days until we meet</div></div><div class="stat"><div class="num" data-messages>57,521</div><div class="lbl">条消息</div><div class="lbl-en">Messages</div></div><div class="stat"><div class="num">7</div><div class="lbl">个重要节点</div><div class="lbl-en">Milestones</div></div><div class="stat"><div class="num">2</div><div class="lbl">座城市</div><div class="lbl-en">Cities</div></div></div>
-  <div class="banner" id="stale">数据已经有几天没刷新了，数字可能不是最新的。</div>
+  <div class="banner" id="stale">数据已经有几天没刷新了，数字可能不是最新的。<span class="en-sub">It has been a few days since the last data refresh; the numbers may be out of date.</span></div>
 </div></header>
 
 <section id="milestones"><div class="wrap">
-  <h2>关系阶段</h2><div class="phase"><div class="date">2026.09.02</div><h3>相遇</h3><p>下午四点半，她在语言交换软件上先发来第一条消息。后来她说，那是直觉。</p></div><div class="phase"><div class="date">2026.09.20</div><h3>加上好友</h3><p>折腾了整整一个月，删了又装十几次，终于加上了彼此的联系方式。</p></div><div class="phase"><div class="date">2026.09.25</div><h3>第一句「我爱你」</h3><p>深夜十一点，她用中文说了「我爱你」。前面还引了夏目漱石的「月色真美」。</p></div><div class="phase"><div class="date">2026.10.08</div><h3>第一次语音通话</h3><p>下午三点四十八分，她连发语音说想听听他的声音。他跑去地库，两个人第一次通话，聊了十六分钟。</p></div><div class="phase"><div class="date">2026.10.08</div><h3>确定关系</h3><p>下午四点二十四分，她问「你愿意和我在一起吗」，他答「我愿意」。</p></div><div class="phase"><div class="date">2026.12.15</div><h3>第一次视频通话</h3><p>晚上十点四十七分，她打来视频，带他看夜晚的海和满天的星星，聊了二十分钟。</p></div><div class="phase"><div class="date">2026.12.22</div><h3>第一次见面</h3><p>认识的第一百一十二天，在越南，他们终于站在同一片空气里。</p></div>
+  <h2>关系阶段<span class="h2-en">Milestones</span></h2><div class="phase"><div class="date">2026.09.02</div><h3>相遇<span class="en-inline">How We Met</span></h3><p>下午四点半，她在语言交换软件上先发来第一条消息。后来她说，那是直觉。</p><p class="en-sub">At 4:30 in the afternoon, she sent the first message on a language-exchange app. Later she said it was intuition.</p></div><div class="phase"><div class="date">2026.09.20</div><h3>加上好友<span class="en-inline">Adding Each Other</span></h3><p>折腾了整整一个月，删了又装十几次，终于加上了彼此的联系方式。</p><p class="en-sub">It took a whole month, deleting and reinstalling the app more than a dozen times, before they finally added each other.</p></div><div class="phase"><div class="date">2026.09.25</div><h3>第一句「我爱你」<span class="en-inline">First “I Love You”</span></h3><p>深夜十一点，她用中文说了「我爱你」。前面还引了夏目漱石的「月色真美」。</p><p class="en-sub">At eleven at night, she said “I love you” in Chinese. Just before that, she quoted Natsume Sōseki's “The moon is beautiful, isn't it.”</p></div><div class="phase"><div class="date">2026.10.08</div><h3>第一次语音通话<span class="en-inline">First Voice Call</span></h3><p>下午三点四十八分，她连发语音说想听听他的声音。他跑去地库，两个人第一次通话，聊了十六分钟。</p><p class="en-sub">At 3:48 in the afternoon, she sent voice messages saying she wanted to hear his voice. He ran down to the garage, and they had their first call, talking for sixteen minutes.</p></div><div class="phase"><div class="date">2026.10.08</div><h3>确定关系<span class="en-inline">Becoming a Couple</span></h3><p>下午四点二十四分，她问「你愿意和我在一起吗」，他答「我愿意」。</p><p class="en-sub">At 4:24 in the afternoon, she asked, “Will you be with me?” He answered, “I will.”</p></div><div class="phase"><div class="date">2026.12.15</div><h3>第一次视频通话<span class="en-inline">First Video Call</span></h3><p>晚上十点四十七分，她打来视频，带他看夜晚的海和满天的星星，聊了二十分钟。</p><p class="en-sub">At 10:47 in the evening, she called by video and showed him the sea at night and a sky full of stars. They talked for twenty minutes.</p></div><div class="phase"><div class="date">2026.12.22</div><h3>第一次见面<span class="en-inline">Meeting in Person</span></h3><p>认识的第一百一十二天，在越南，他们终于站在同一片空气里。</p><p class="en-sub">On the 112th day since they met, in Vietnam, they finally breathed the same air.</p></div>
 </div></section>
 
 <section id="fates"><div class="wrap">
-  <h2>我们的共同点</h2><div class="fategrid"><div class="fate">都喜欢抹茶</div><div class="fate">都喜欢吃蛋挞</div><div class="fate">都是漫威迷</div><div class="fate">第一部手机都是 OPPO</div><div class="fate">都偏爱简单朴素的生活</div><div class="fate">都热爱运动</div><div class="fate">同一年拿到驾照</div><div class="fate">都相信这场相遇不是偶然</div></div>
+  <h2>我们的共同点<span class="h2-en">What We Share</span></h2><div class="fategrid"><div class="fate"><span>都喜欢抹茶</span><span class="en-sub">Both love matcha</span></div><div class="fate"><span>都喜欢吃蛋挞</span><span class="en-sub">Both love egg tarts</span></div><div class="fate"><span>都是漫威迷</span><span class="en-sub">Both are Marvel fans</span></div><div class="fate"><span>第一部手机都是 OPPO</span><span class="en-sub">Both had an OPPO as their first phone</span></div><div class="fate"><span>都偏爱简单朴素的生活</span><span class="en-sub">Both prefer a simple, uncluttered life</span></div><div class="fate"><span>都热爱运动</span><span class="en-sub">Both love to stay active</span></div><div class="fate"><span>同一年拿到驾照</span><span class="en-sub">Got their driver's licenses in the same year</span></div><div class="fate"><span>都相信这场相遇不是偶然</span><span class="en-sub">Both believe this meeting was no coincidence</span></div></div>
 </div></section>
 
 <section id="future"><div class="wrap">
-  <h2>以后</h2><div class="fut"><div class="item"><span class="tag2">第一次见面</span><p>十二月下旬，越南。机票已出，倒计时开始。</p></div><div class="item"><span class="tag2">一起旅行</span><p>她说想带他去大叻的草莓园，摘一整天。</p></div><div class="item"><span class="tag2">学对方的语言</span><p>她教他越南语，他教她中文。现在她会说的第一句中文是「我爱你」。</p></div><div class="item"><span class="tag2">下一次</span><p>2027 年，她来中国。</p></div></div>
+  <h2>以后<span class="h2-en">What's Next</span></h2><div class="fut"><div class="item"><span class="tag2">第一次见面<span class="tag-en">First Meeting</span></span><p>十二月下旬，越南。机票已出，倒计时开始。</p><p class="en-sub">Late December, Vietnam. Tickets are booked, and the countdown has begun.</p></div><div class="item"><span class="tag2">一起旅行<span class="tag-en">Traveling Together</span></span><p>她说想带他去大叻的草莓园，摘一整天。</p><p class="en-sub">She wants to take him to a strawberry farm in Da Lat and spend a whole day picking strawberries.</p></div><div class="item"><span class="tag2">学对方的语言<span class="tag-en">Learning Each Other's Language</span></span><p>她教他越南语，他教她中文。现在她会说的第一句中文是「我爱你」。</p><p class="en-sub">She teaches him Vietnamese, and he teaches her Chinese. Her first Chinese sentence is “I love you.”</p></div><div class="item"><span class="tag2">下一次<span class="tag-en">Next Time</span></span><p>2027 年，她来中国。</p><p class="en-sub">In 2027, she will come to China.</p></div></div>
 </div></section>
 
 <footer><div class="wrap">
-  <p>这是一个只记录两个人的小站。请勿转载。</p>
-  <p>数字更新于 <span id="updated">—</span></p>
+  <p>这是一个只记录两个人的小站。请勿转载。<span class="en-sub">A little site that records just the two of us. Please do not repost.</span></p>
+  <p>数字更新于 Stats updated · <span id="updated">—</span></p>
 </div></footer>
 
 <script>
