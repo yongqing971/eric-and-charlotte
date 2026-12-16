@@ -35,7 +35,12 @@ jobs:
           echo "POST /pages -> HTTP $code"
           cat /tmp/pages.json || true
           echo
-          if [ "$code" != "201" ] && [ "$code" != "409" ]; then exit 1; fi
+          if [ "$code" != "201" ] && [ "$code" != "409" ]; then
+            body=$(tr '\n' ' ' < /tmp/pages.json | cut -c1-400)
+            echo "::error::POST /pages HTTP $code: $body"
+            exit 1
+          fi
+          echo "::notice::Pages enabled or already present (HTTP $code)"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare site
