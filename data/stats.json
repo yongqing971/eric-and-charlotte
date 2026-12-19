@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "anchors": {
     "met": "2026-09-02",
     "together": "2026-10-08",
@@ -8,5 +8,20 @@
   "messages": {
     "total": 59943
   },
-  "updated_at": "2026-12-20T00:09:12+08:00"
+  "calls": {
+    "first_date": "2026-10-08",
+    "first_duration_sec": 993,
+    "latest_date": "2026-12-19",
+    "total_records": 60,
+    "connected": 54,
+    "interrupted": 1,
+    "missed": 5,
+    "days_with_records": 35,
+    "connected_duration_sec": 247352,
+    "total_duration_sec": 249942,
+    "average_connected_sec": 4581,
+    "longest_duration_sec": 22572,
+    "longest_date": "2026-11-25"
+  },
+  "updated_at": "2026-12-20T00:31:47+08:00"
 }

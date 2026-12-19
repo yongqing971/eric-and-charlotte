@@ -44,6 +44,15 @@ header.hero .launch-note{margin-top:7px;font-size:12.5px;color:var(--sub);opacit
 .stat .num{font-size:27px;font-weight:700;color:var(--rose);font-variant-numeric:tabular-nums}
 .stat .lbl{font-size:13px;color:var(--sub);margin-top:4px}
 .stat .lbl-en{font-size:10px;color:var(--sub);margin-top:1px;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
+.calls-intro{font-size:14px;color:var(--sub);margin:-8px 0 16px}
+.calls-intro .en-sub{font-size:12.5px;margin-top:2px}
+.callgrid{grid-template-columns:repeat(3,1fr)}
+.callcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 12px;text-align:center}
+.callcard .num{font-size:23px;font-weight:700;color:var(--rose);font-variant-numeric:tabular-nums;line-height:1.4}
+.callcard .num.num-date{font-size:21px;letter-spacing:.01em}
+.callcard .lbl{font-size:13px;color:var(--sub);margin-top:4px}
+.callcard .lbl-en{font-size:10px;color:var(--sub);margin-top:1px;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
+.callcard .sub{font-size:11.5px;color:var(--sub);opacity:.78;margin-top:3px}
 section{padding:34px 0 6px}
 h2{font-size:21px;margin-bottom:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 h2::before{content:"";width:7px;height:21px;border-radius:4px;background:var(--rose);align-self:center}
@@ -73,7 +82,9 @@ footer{padding:34px 0 50px;text-align:center;color:var(--sub);font-size:12px}
 footer p{margin:3px 0}
 footer .en-sub{font-size:11.5px;margin-top:1px;opacity:.78}
 @media(max-width:640px){
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats,.callgrid{grid-template-columns:repeat(2,1fr)}
+  .callcard .num{font-size:20px}
+  .callcard .num.num-date{font-size:17px}
   .fategrid{grid-template-columns:1fr}
   header.hero h1{font-size:25px}
   header.hero .dates{font-size:12.5px}
@@ -83,6 +94,7 @@ footer .en-sub{font-size:11.5px;margin-top:1px;opacity:.78}
 <body>
 <nav><div class="wrap">
   <a href="#overview">概览<span class="nav-en">Overview</span></a>
+  <a href="#calls">通话<span class="nav-en">Our Calls</span></a>
   <a href="#milestones">关系阶段<span class="nav-en">Milestones</span></a>
   <a href="#fates">共同点<span class="nav-en">What We Share</span></a>
   <a href="#future">以后<span class="nav-en">What's Next</span></a>
@@ -99,6 +111,12 @@ footer .en-sub{font-size:11.5px;margin-top:1px;opacity:.78}
   <p class="visit-wrap"><span id="busuanzi_container_site_pv" style="display:none"><span class="visit-stats"><span>本站访问 <span id="busuanzi_value_site_pv">—</span> 次 · 访客 <span id="busuanzi_value_site_uv">—</span> 人</span><span class="visit-en">Site visits <span id="vercount_value_site_pv">—</span> · Visitors <span id="vercount_value_site_uv">—</span></span></span></span></p>
   <div class="banner" id="stale">数据已经有几天没刷新了，数字可能不是最新的。<span class="en-sub">It has been a few days since the last data refresh; the numbers may be out of date.</span></div>
 </div></header>
+
+<section id="calls"><div class="wrap">
+  <h2>我们的通话<span class="h2-en">Our Calls</span></h2>
+  <p class="calls-intro">从第一通电话开始，我们用声音把几千公里的距离拉近了一点。<span class="en-sub">Since our first call, we have been closing the distance with our voices.</span></p>
+  <div class="grid callgrid"><div class="callcard"><div class="num num-date">2026.10.08</div><div class="lbl">第一通电话</div><div class="lbl-en">Our First Call</div><div class="sub">16 分 33 秒 · 16m 33s</div></div><div class="callcard"><div class="num">54</div><div class="lbl">接通的电话</div><div class="lbl-en">Connected Calls</div></div><div class="callcard"><div class="num">68 小时 42 分</div><div class="lbl">累计接通时长</div><div class="lbl-en">Total Connected Time</div></div><div class="callcard"><div class="num">6 小时 16 分</div><div class="lbl">最长的一通</div><div class="lbl-en">Longest Call</div><div class="sub">2026.11.25</div></div><div class="callcard"><div class="num">1 小时 16 分</div><div class="lbl">平均每通</div><div class="lbl-en">Average Call</div></div><div class="callcard"><div class="num">35 天</div><div class="lbl">有通话记录的日子</div><div class="lbl-en">Days with Call Records</div></div></div>
+</div></section>
 
 <section id="milestones"><div class="wrap">
   <h2>关系阶段<span class="h2-en">Milestones</span></h2><div class="phase"><div class="date">2026.09.02</div><h3>相遇<span class="en-inline">How We Met</span></h3><p>下午四点半，我们第一次在语言交换软件里相遇——是她先发来的第一条消息。后来她说，那是直觉。</p><p class="en-sub">At 4:30 in the afternoon, we met on a language-exchange app — she sent the first message. Later she said it was intuition.</p></div><div class="phase"><div class="date">2026.09.20</div><h3>加上好友<span class="en-inline">Adding Each Other</span></h3><p>我们花了整整一个月，删了又装十几次，才终于加上彼此的联系方式。</p><p class="en-sub">It took us a whole month of deleting and reinstalling the app more than a dozen times before we finally added each other.</p></div><div class="phase"><div class="date">2026.09.25</div><h3>第一句「我爱你」<span class="en-inline">First “I Love You”</span></h3><p>深夜十一点，她用中文说出了第一句「我爱你」；在那之前，还引了夏目漱石的「月色真美」。</p><p class="en-sub">At eleven at night, she said “I love you” in Chinese for the first time. Just before that, she quoted Natsume Sōseki's “The moon is beautiful, isn't it.”</p></div><div class="phase"><div class="date">2026.10.08</div><h3>第一次语音通话<span class="en-inline">First Voice Call</span></h3><p>下午三点四十八分，她连发语音说想听听声音。为了不吵到别人，那通电话躲进地库才接起来——我们的第一次通话，聊了十六分钟。</p><p class="en-sub">At 3:48 in the afternoon, she sent voice messages saying she wanted to hear a voice. Our first call was answered from a parking garage to keep things quiet — and lasted sixteen minutes.</p></div><div class="phase"><div class="date">2026.10.08</div><h3>确定关系<span class="en-inline">Becoming a Couple</span></h3><p>下午四点二十四分，她问「你愿意和我在一起吗」，我们答「我愿意」。</p><p class="en-sub">At 4:24 in the afternoon, she asked, “Will you be with me?” We answered, “I will.”</p></div><div class="phase"><div class="date">2026.12.15</div><h3>第一次视频通话<span class="en-inline">First Video Call</span></h3><p>晚上十点四十七分，她打来视频，把镜头转向夜晚的海和满天的星星。我们的第一次视频通话，聊了二十分钟。</p><p class="en-sub">At 10:47 in the evening, she called by video and turned the camera to the sea at night and a sky full of stars. Our first video call lasted twenty minutes.</p></div><div class="phase"><div class="date">2026.12.22</div><h3>第一次见面<span class="en-inline">Meeting in Person</span></h3><p>认识的第一百一十二天，在越南，我们终于站在同一片空气里。</p><p class="en-sub">On the 112th day since we met, in Vietnam, we finally breathed the same air.</p></div>
