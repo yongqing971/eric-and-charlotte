@@ -6,8 +6,8 @@
     "en": "Our Story"
   },
   "tagline": {
-    "zh": "两个隔着几千公里的人，把日子过成了共同的时间。",
-    "en": "Two people thousands of kilometers apart, turning their days into a shared time."
+    "zh": "隔着几千公里，我们把日子过成了共同的时间。",
+    "en": "Thousands of kilometers apart, we turned our days into a shared time."
   },
   "launch": {
     "date": "2026-12-19",
@@ -21,114 +21,114 @@
       "date": "2026.09.02",
       "title": "相遇",
       "title_en": "How We Met",
-      "line": "下午四点半，她在语言交换软件上先发来第一条消息。后来她说，那是直觉。",
-      "line_en": "At 4:30 in the afternoon, she sent the first message on a language-exchange app. Later she said it was intuition."
+      "line": "下午四点半，我们第一次在语言交换软件里相遇——是她先发来的第一条消息。后来她说，那是直觉。",
+      "line_en": "At 4:30 in the afternoon, we met on a language-exchange app — she sent the first message. Later she said it was intuition."
     },
     {
       "date": "2026.09.20",
       "title": "加上好友",
       "title_en": "Adding Each Other",
-      "line": "折腾了整整一个月，删了又装十几次，终于加上了彼此的联系方式。",
-      "line_en": "It took a whole month, deleting and reinstalling the app more than a dozen times, before they finally added each other."
+      "line": "我们花了整整一个月，删了又装十几次，才终于加上彼此的联系方式。",
+      "line_en": "It took us a whole month of deleting and reinstalling the app more than a dozen times before we finally added each other."
     },
     {
       "date": "2026.09.25",
       "title": "第一句「我爱你」",
       "title_en": "First “I Love You”",
-      "line": "深夜十一点，她用中文说了「我爱你」。前面还引了夏目漱石的「月色真美」。",
-      "line_en": "At eleven at night, she said “I love you” in Chinese. Just before that, she quoted Natsume Sōseki's “The moon is beautiful, isn't it.”"
+      "line": "深夜十一点，她用中文说出了第一句「我爱你」；在那之前，还引了夏目漱石的「月色真美」。",
+      "line_en": "At eleven at night, she said “I love you” in Chinese for the first time. Just before that, she quoted Natsume Sōseki's “The moon is beautiful, isn't it.”"
     },
     {
       "date": "2026.10.08",
       "title": "第一次语音通话",
       "title_en": "First Voice Call",
-      "line": "下午三点四十八分，她连发语音说想听听他的声音。他跑去地库，两个人第一次通话，聊了十六分钟。",
-      "line_en": "At 3:48 in the afternoon, she sent voice messages saying she wanted to hear his voice. He ran down to the garage, and they had their first call, talking for sixteen minutes."
+      "line": "下午三点四十八分，她连发语音说想听听声音。为了不吵到别人，那通电话躲进地库才接起来——我们的第一次通话，聊了十六分钟。",
+      "line_en": "At 3:48 in the afternoon, she sent voice messages saying she wanted to hear a voice. Our first call was answered from a parking garage to keep things quiet — and lasted sixteen minutes."
     },
     {
       "date": "2026.10.08",
       "title": "确定关系",
       "title_en": "Becoming a Couple",
-      "line": "下午四点二十四分，她问「你愿意和我在一起吗」，他答「我愿意」。",
-      "line_en": "At 4:24 in the afternoon, she asked, “Will you be with me?” He answered, “I will.”"
+      "line": "下午四点二十四分，她问「你愿意和我在一起吗」，我们答「我愿意」。",
+      "line_en": "At 4:24 in the afternoon, she asked, “Will you be with me?” We answered, “I will.”"
     },
     {
       "date": "2026.12.15",
       "title": "第一次视频通话",
       "title_en": "First Video Call",
-      "line": "晚上十点四十七分，她打来视频，带他看夜晚的海和满天的星星，聊了二十分钟。",
-      "line_en": "At 10:47 in the evening, she called by video and showed him the sea at night and a sky full of stars. They talked for twenty minutes."
+      "line": "晚上十点四十七分，她打来视频，把镜头转向夜晚的海和满天的星星。我们的第一次视频通话，聊了二十分钟。",
+      "line_en": "At 10:47 in the evening, she called by video and turned the camera to the sea at night and a sky full of stars. Our first video call lasted twenty minutes."
     },
     {
       "date": "2026.12.22",
       "title": "第一次见面",
       "title_en": "Meeting in Person",
-      "line": "认识的第一百一十二天，在越南，他们终于站在同一片空气里。",
-      "line_en": "On the 112th day since they met, in Vietnam, they finally breathed the same air."
+      "line": "认识的第一百一十二天，在越南，我们终于站在同一片空气里。",
+      "line_en": "On the 112th day since we met, in Vietnam, we finally breathed the same air."
     }
   ],
   "fates": [
     {
-      "zh": "都喜欢抹茶",
-      "en": "Both love matcha"
+      "zh": "我们都喜欢抹茶",
+      "en": "We both love matcha"
     },
     {
-      "zh": "都喜欢吃蛋挞",
-      "en": "Both love egg tarts"
+      "zh": "我们都喜欢吃蛋挞",
+      "en": "We both love egg tarts"
     },
     {
-      "zh": "都是漫威迷",
-      "en": "Both are Marvel fans"
+      "zh": "我们都是漫威迷",
+      "en": "We are both Marvel fans"
     },
     {
-      "zh": "第一部手机都是 OPPO",
-      "en": "Both had an OPPO as their first phone"
+      "zh": "我们第一部手机都是 OPPO",
+      "en": "We both had an OPPO as our first phone"
     },
     {
-      "zh": "都偏爱简单朴素的生活",
-      "en": "Both prefer a simple, uncluttered life"
+      "zh": "我们都偏爱简单朴素的生活",
+      "en": "We both prefer a simple, uncluttered life"
     },
     {
-      "zh": "都热爱运动",
-      "en": "Both love to stay active"
+      "zh": "我们都热爱运动",
+      "en": "We both love to stay active"
     },
     {
-      "zh": "同一年拿到驾照",
-      "en": "Got their driver's licenses in the same year"
+      "zh": "我们在同一年拿到驾照",
+      "en": "We got our driver's licenses in the same year"
     },
     {
-      "zh": "都相信这场相遇不是偶然",
-      "en": "Both believe this meeting was no coincidence"
+      "zh": "我们都相信这场相遇不是偶然",
+      "en": "We both believe this meeting was no coincidence"
     }
   ],
   "future": [
     {
       "tag": "第一次见面",
       "tag_en": "First Meeting",
-      "text": "十二月下旬，越南。机票已出，倒计时开始。",
-      "text_en": "Late December, Vietnam. Tickets are booked, and the countdown has begun."
+      "text": "十二月下旬，越南。机票已出，我们的倒计时开始了。",
+      "text_en": "Late December, Vietnam. Tickets are booked, and our countdown has begun."
     },
     {
       "tag": "一起旅行",
       "tag_en": "Traveling Together",
-      "text": "她说想带他去大叻的草莓园，摘一整天。",
-      "text_en": "She wants to take him to a strawberry farm in Da Lat and spend a whole day picking strawberries."
+      "text": "下一站是大叻的草莓园——她说，要一起去摘一整天。",
+      "text_en": "Next stop, a strawberry farm in Da Lat — she says we'll pick strawberries all day."
     },
     {
       "tag": "学对方的语言",
       "tag_en": "Learning Each Other's Language",
-      "text": "她教他越南语，他教她中文。现在她会说的第一句中文是「我爱你」。",
-      "text_en": "She teaches him Vietnamese, and he teaches her Chinese. Her first Chinese sentence is “I love you.”"
+      "text": "我们互相教对方的语言。她学会的第一句中文是「我爱你」。",
+      "text_en": "We teach each other our languages. The first Chinese sentence she learned was “I love you.”"
     },
     {
       "tag": "下一次",
       "tag_en": "Next Time",
-      "text": "2027 年，她来中国。",
-      "text_en": "In 2027, she will come to China."
+      "text": "2027 年，她来中国，我们在这里相见。",
+      "text_en": "In 2027, she will come to China — and we will meet here."
     }
   ],
   "footer_note": {
-    "zh": "这是一个只记录两个人的小站。请勿转载。",
-    "en": "A little site that records just the two of us. Please do not repost."
+    "zh": "这是只属于我们两个人的小站。请勿转载。",
+    "en": "A little site that belongs to the two of us. Please do not repost."
   }
 }
