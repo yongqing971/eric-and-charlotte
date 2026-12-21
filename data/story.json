@@ -1,5 +1,5 @@
 {
-  "schema": 3,
+  "schema": 4,
   "title": "Eric & Charlotte",
   "subtitle": {
     "zh": "我们的故事",
@@ -127,6 +127,373 @@
       "text_en": "In 2027, she will come to China — and we will meet here."
     }
   ],
+  "todo": {
+    "title": {
+      "zh": "我们的约定清单",
+      "en": "Our To-Do List"
+    },
+    "intro": {
+      "zh": "她约我们去过的地方、想一起尝的味道、想一起做的小事，都收在这里。每完成一件，就勾掉一件。",
+      "en": "The places she invited us to, the flavors she wants us to try, and the little things she wants us to do — all in one list. One check at a time."
+    },
+    "groups": [
+      {
+        "key": "food",
+        "label_zh": "吃",
+        "label_en": "Eat",
+        "items": [
+          {
+            "id": "food-01",
+            "zh": "Pizza 4P's",
+            "en": "Pizza 4P's",
+            "note_zh": "披萨和意大利面，我们约好的一顿晚餐。",
+            "note_en": "Pizza and pasta — a dinner we have planned.",
+            "done": false
+          },
+          {
+            "id": "food-02",
+            "zh": "越南河粉",
+            "en": "Vietnamese Phở",
+            "note_zh": "见面后的第一碗河粉，要先一起尝。",
+            "note_en": "Our first bowl once we meet — top of the list.",
+            "done": false
+          },
+          {
+            "id": "food-03",
+            "zh": "韩式辣面",
+            "en": "Korean Spicy Noodles",
+            "note_zh": "从 0 级辣开始，一起挑战。",
+            "note_en": "Starting at level 0 spice — a little challenge for us.",
+            "done": false
+          },
+          {
+            "id": "food-04",
+            "zh": "韩式金枪鱼拌饭 & 烤肉",
+            "en": "Tuna Bibimbap & Korean BBQ",
+            "note_zh": "两样都想尝，是她在聊天里点名想吃的。",
+            "note_en": "Tuna bibimbap and Korean BBQ — both on her must-try list.",
+            "done": false
+          },
+          {
+            "id": "food-05",
+            "zh": "一碗家常面",
+            "en": "A Bowl of Homestyle Noodles",
+            "note_zh": "她想尝的那一碗家常面，我们也想一起分享。",
+            "note_en": "A homestyle bowl she wants to try — one we want to share.",
+            "done": false
+          },
+          {
+            "id": "food-06",
+            "zh": "住处早餐的越南菜",
+            "en": "Vietnamese Breakfast at Our Stay",
+            "note_zh": "她说早上一定要试试这顿越南早餐。",
+            "note_en": "She says we have to try this Vietnamese breakfast in the morning.",
+            "done": false
+          },
+          {
+            "id": "food-07",
+            "zh": "Tường Phong 甜品",
+            "en": "Tường Phong Desserts",
+            "note_zh": "雪耳红枣、椰香豆腐、甜茶鸡蛋，样样都想点。",
+            "note_en": "Snow fungus with red dates, coconut tofu, sweet tea egg — we want them all.",
+            "done": false
+          },
+          {
+            "id": "food-08",
+            "zh": "越南春卷",
+            "en": "Vietnamese Spring Rolls",
+            "note_zh": "她说来了一定要尝的本地味道。",
+            "note_en": "A local flavor she says we must try.",
+            "done": false
+          },
+          {
+            "id": "food-09",
+            "zh": "海底捞火锅",
+            "en": "Haidilao Hot Pot",
+            "note_zh": "热气腾腾的一餐，留到某个晚上。",
+            "note_en": "A warm, bubbling hot pot dinner — saved for one of our evenings.",
+            "done": false
+          },
+          {
+            "id": "food-10",
+            "zh": "三文鱼寿司 & 鳗鱼饭",
+            "en": "Salmon Sushi & Eel Rice",
+            "note_zh": "她喜欢的日料，随时可以安排。",
+            "note_en": "Her favorite Japanese food — easy to fit into any day.",
+            "done": false
+          },
+          {
+            "id": "food-11",
+            "zh": "Bún riêu 蟹肉酸汤米粉",
+            "en": "Bún riêu Crab Noodle Soup",
+            "note_zh": "她分享过的本地味道，想一起尝。",
+            "note_en": "A local dish she shared; we want to try it together.",
+            "done": false
+          },
+          {
+            "id": "food-12",
+            "zh": "越南必吃早餐",
+            "en": "A Must-Try Vietnamese Breakfast",
+            "note_zh": "她强烈推荐，名字先留个谜。",
+            "note_en": "A strong recommendation from her — name still a mystery.",
+            "done": false
+          },
+          {
+            "id": "food-13",
+            "zh": "步行街的水族馆餐厅",
+            "en": "Aquarium Restaurant on the Walking Street",
+            "note_zh": "她深夜发来的宝藏餐厅，等着打卡。",
+            "note_en": "A late-night recommendation she sent — waiting for us to visit.",
+            "done": false
+          },
+          {
+            "id": "food-14",
+            "zh": "The 350 蛋糕店",
+            "en": "The 350 Cake Shop",
+            "note_zh": "她心里的第一名蛋糕店。",
+            "note_en": "Her No.1 cake shop.",
+            "done": false
+          },
+          {
+            "id": "food-15",
+            "zh": "有院子的餐厅",
+            "en": "A Restaurant with a Courtyard",
+            "note_zh": "要提前订位，留着一个慢慢找的夜晚。",
+            "note_en": "Needs a reservation — a plan for a slow evening.",
+            "done": false
+          }
+        ]
+      },
+      {
+        "key": "drinks",
+        "label_zh": "喝",
+        "label_en": "Drink",
+        "items": [
+          {
+            "id": "drink-01",
+            "zh": "Highlands Coffee",
+            "en": "Highlands Coffee",
+            "note_zh": "莲花茶、滴漏咖啡、桃子茶，都想喝。",
+            "note_en": "Lotus tea, drip coffee, peach tea — all on our list.",
+            "done": false
+          },
+          {
+            "id": "drink-02",
+            "zh": "桃子茶",
+            "en": "Peach Tea",
+            "note_zh": "她说夜里散步时喝最合适。",
+            "note_en": "Best enjoyed on an evening walk, she says.",
+            "done": false
+          },
+          {
+            "id": "drink-03",
+            "zh": "巧克力炸弹",
+            "en": "Chocolate Bomb",
+            "note_zh": "热牛奶里慢慢化开的巧克力球。",
+            "note_en": "A chocolate ball melting slowly into warm milk.",
+            "done": false
+          },
+          {
+            "id": "drink-04",
+            "zh": "芝士抹茶",
+            "en": "Cheese Matcha",
+            "note_zh": "圆滚滚的抹茶特调，她说一定要试。",
+            "note_en": "A round matcha special she insists we try.",
+            "done": false
+          },
+          {
+            "id": "drink-05",
+            "zh": "教堂与剧院夜游 + 草莓茶",
+            "en": "Cathedral & Opera House Walk + Strawberry Tea",
+            "note_zh": "夜里沿着老城走走，再喝一杯草莓茶。",
+            "note_en": "A night stroll through the old quarter, with a cup of strawberry tea.",
+            "done": false
+          },
+          {
+            "id": "drink-06",
+            "zh": "藏在巷子里的鸡尾酒吧",
+            "en": "A Hidden Cocktail Bar",
+            "note_zh": "安静的小酒吧，不是夜店；无酒精也 OK。",
+            "note_en": "A quiet little bar, not a nightclub; non-alcoholic is fine too.",
+            "done": false
+          },
+          {
+            "id": "drink-07",
+            "zh": "巨大泰迪熊咖啡店",
+            "en": "Café with a Giant Teddy Bear",
+            "note_zh": "她指着说我们会去的那家。",
+            "note_en": "The one she pointed to and said we would visit.",
+            "done": false
+          },
+          {
+            "id": "drink-08",
+            "zh": "咖啡馆的柚子茶",
+            "en": "Pomelo Tea at a Café",
+            "note_zh": "一小杯柚子茶，喝不完的留给对方。",
+            "note_en": "A small cup of pomelo tea — whoever cannot finish shares it.",
+            "done": false
+          },
+          {
+            "id": "drink-09",
+            "zh": "甘草茶",
+            "en": "Licorice Tea",
+            "note_zh": "她喜欢的小众茶，遇到就尝。",
+            "note_en": "Her uncommon tea pick — try it if we come across it.",
+            "done": false
+          },
+          {
+            "id": "drink-10",
+            "zh": "奶茶探店",
+            "en": "Milk Tea Tasting",
+            "note_zh": "每个牌子只尝一两口，剩下的分着喝。",
+            "note_en": "Just a sip or two from each brand, sharing the rest.",
+            "done": false
+          }
+        ]
+      },
+      {
+        "key": "do",
+        "label_zh": "玩",
+        "label_en": "Do",
+        "items": [
+          {
+            "id": "do-01",
+            "zh": "《复仇者联盟5：毁灭日》",
+            "en": "Avengers: Doomsday",
+            "note_zh": "Gold Class 贵宾厅，英文字幕，一起看一场漫威。",
+            "note_en": "Gold Class, English subtitles — a Marvel movie together.",
+            "done": false
+          },
+          {
+            "id": "do-02",
+            "zh": "草地野餐",
+            "en": "Picnic on the Lawn",
+            "note_zh": "带上野餐布，在树荫下待一下午。",
+            "note_en": "Bring a blanket and spend an afternoon under the trees.",
+            "done": false
+          },
+          {
+            "id": "do-03",
+            "zh": "傍晚的步行街",
+            "en": "An Evening on the Walking Street",
+            "note_zh": "晚饭后散步，看水上的游船。",
+            "note_en": "A post-dinner stroll and watching boats go by.",
+            "done": false
+          },
+          {
+            "id": "do-04",
+            "zh": "一起做蛋糕",
+            "en": "Bake a Cake Together",
+            "note_zh": "她主动约的手作课。",
+            "note_en": "A hands-on date she suggested.",
+            "done": false
+          },
+          {
+            "id": "do-05",
+            "zh": "一起做陶器",
+            "en": "Make Pottery Together",
+            "note_zh": "她提过的手作体验。",
+            "note_en": "A craft experience she mentioned.",
+            "done": false
+          },
+          {
+            "id": "do-06",
+            "zh": "草莓园与葡萄园",
+            "en": "Strawberry Farm & Vineyards",
+            "note_zh": "大叻的下一站，想一起去摘草莓。",
+            "note_en": "Next stop Da Lat — picking strawberries together.",
+            "done": false
+          }
+        ]
+      },
+      {
+        "key": "shop",
+        "label_zh": "买",
+        "label_en": "Shop",
+        "items": [
+          {
+            "id": "shop-01",
+            "zh": "挑一件大衣",
+            "en": "Pick Out a Coat",
+            "note_zh": "一起去优衣库挑件大衣。",
+            "note_en": "A trip to Uniqlo to pick out a coat.",
+            "done": false
+          },
+          {
+            "id": "shop-02",
+            "zh": "挑一条项链",
+            "en": "Pick Out a Necklace",
+            "note_zh": "她想挑一条小天鹅项链，再一起戴上看看。",
+            "note_en": "She wants to pick a swan necklace and try it on together.",
+            "done": false
+          }
+        ]
+      },
+      {
+        "key": "future",
+        "label_zh": "2027 中国行",
+        "label_en": "China 2027",
+        "items": [
+          {
+            "id": "future-01",
+            "zh": "一起去游乐园",
+            "en": "A Day at the Theme Park",
+            "note_zh": "她一直想去的游乐园，安排进 2027 年的中国行。",
+            "note_en": "The theme park she has always wanted to visit — planned for our 2027 China trip.",
+            "done": false
+          },
+          {
+            "id": "future-02",
+            "zh": "去一座新城市走走",
+            "en": "Explore a New City",
+            "note_zh": "2027 中国行想去的一座城，慢慢走。",
+            "note_en": "A city on our list for the 2027 China trip — to explore slowly.",
+            "done": false
+          },
+          {
+            "id": "future-03",
+            "zh": "去一座熟悉的城市",
+            "en": "Visit a City Close to Us",
+            "note_zh": "2027 中国行，她也想看看我们熟悉的地方。",
+            "note_en": "On the 2027 China trip, she also wants to see a city close to our everyday life.",
+            "done": false
+          },
+          {
+            "id": "future-04",
+            "zh": "Molly Tea 茉莉奶白",
+            "en": "Molly Tea",
+            "note_zh": "她最爱的奶茶之一，来中国喝一杯。",
+            "note_en": "One of her favorite milk teas — a cup to share in China.",
+            "done": false
+          },
+          {
+            "id": "future-05",
+            "zh": "Heytea 喜茶",
+            "en": "Heytea",
+            "note_zh": "她喜欢的味道，来中国一起喝一杯。",
+            "note_en": "A flavor she loves — a cup to share in China.",
+            "done": false
+          },
+          {
+            "id": "future-06",
+            "zh": "中国美食清单",
+            "en": "Chinese Food Wishlist",
+            "note_zh": "小笼包、烤鸭、椰子鸡、蛋挞、港式点心、珍珠奶茶。",
+            "note_en": "Xiao long bao, roast duck, coconut chicken, egg tarts, dim sum, bubble tea.",
+            "done": false
+          },
+          {
+            "id": "future-07",
+            "zh": "螺蛳粉",
+            "en": "Luosifen",
+            "note_zh": "她点名要试的特别味道。",
+            "note_en": "A bold flavor she specifically wants us to try.",
+            "done": false
+          }
+        ]
+      }
+    ]
+  },
   "footer_note": {
     "zh": "这是只属于我们两个人的小站。请勿转载。",
     "en": "A little site that belongs to the two of us. Please do not repost."
