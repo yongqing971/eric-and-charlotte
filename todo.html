@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="你约我去过的地方、想一起尝的味道、想一起做的小事，都收在这里。每完成一件，我们就一起勾掉一件。">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>我们的约定清单 Our To-Do List · Eric &amp; Charlotte</title>
+<style>
+:root{
+  --bg:#fdf7f5; --card:#fff; --ink:#3a2f33; --sub:#8a7a80; --line:#f0ddd8;
+  --rose:#d4647f; --rose-soft:#fbe3ea; --blush:#e88ca0; --violet:#8a6fb0;
+  --radius:16px; --shadow:0 2px 10px rgba(180,110,120,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 12% 0%,rgba(232,140,160,.10),transparent 34%),radial-gradient(circle at 90% 8%,rgba(138,111,176,.07),transparent 30%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--rose)}
+button{font:inherit}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(253,247,245,.90);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .bar{max-width:1040px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.brand{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:.01em;white-space:nowrap}
+.brand .amp{color:var(--rose);padding:0 1px}
+.topnav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.topnav::-webkit-scrollbar{display:none}
+.topnav button,.topnav a{appearance:none;border:0;background:transparent;color:var(--sub);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;flex:none;transition:background .15s,color .15s}
+.topnav button:hover,.topnav a:hover{color:var(--rose);background:var(--rose-soft)}
+.topnav button.active,.topnav a.active{color:var(--rose);background:var(--rose-soft);font-weight:600}
+.nav-en{font-size:10px;opacity:.62;margin-left:4px;letter-spacing:.02em;font-weight:400}
+.top-progress{flex:none;font-size:12px;color:var(--sub);white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.35}
+.top-progress strong{color:var(--rose);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+
+.deck{max-width:920px;margin:0 auto;padding:76px 20px 100px;min-height:100vh}
+.slide{display:none}
+.slide.active{display:block;animation:slideIn .34s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.slide-inner{min-height:calc(100vh - 176px);display:flex;flex-direction:column;justify-content:center}
+
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:8px}
+.eyebrow .eyebrow-en{color:var(--sub);font-weight:500;letter-spacing:.08em;opacity:.75;margin-left:6px}
+h1,h2,h3{line-height:1.35}
+h2{font-size:22px;margin-bottom:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2::before{content:"";width:7px;height:22px;border-radius:4px;background:var(--rose);align-self:center}
+h2 .h2-en{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.03em;opacity:.8}
+.en-sub{display:block;color:var(--sub);font-size:.86em;line-height:1.55;margin-top:2px;font-weight:400;letter-spacing:.01em;opacity:.88}
+.part-tag{font-size:13px;color:var(--sub);margin-bottom:16px}
+.part-tag .en-sub{font-size:12px;margin-top:1px}
+.part-pill{flex:none;font-size:11.5px;color:var(--rose);background:var(--rose-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.slide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.slide-head h2{margin-bottom:4px}
+
+/* 封面 */
+.hero{text-align:center;padding:8px 0}
+.hero h1{font-size:34px;letter-spacing:.5px}
+.hero .names{color:var(--rose);font-weight:800}
+.hero .hero-en{color:var(--sub);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:8px;opacity:.72}
+.hero .tag{margin-top:14px;font-size:15.5px;color:var(--ink);opacity:.9}
+.hero .dates{margin-top:10px;font-size:13px;color:var(--sub);opacity:.9;line-height:1.9}
+.hero .launch{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 9px;margin-top:12px;padding:6px 15px;border-radius:999px;background:var(--rose-soft);color:var(--rose);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.hero .launch .launch-en{font-weight:500;opacity:.78;font-size:11.5px}
+.hero .launch-note{margin-top:6px;font-size:12.5px;color:var(--sub);opacity:.9}
+.grid{display:grid;gap:11px}
+.stats{grid-template-columns:repeat(3,1fr);margin-top:20px}
+.stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 10px;text-align:center}
+.stat .num{font-size:25px;font-weight:700;color:var(--rose);font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:12.5px;color:var(--sub);margin-top:3px}
+.stat .lbl-en{font-size:9.5px;color:var(--sub);margin-top:1px;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
+.visit-wrap{margin-top:12px;text-align:center}
+.visit-stats{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line);color:var(--sub);font-size:12px;line-height:1.5}
+.visit-stats #busuanzi_value_site_pv,.visit-stats #busuanzi_value_site_uv,.visit-stats #vercount_value_site_pv,.visit-stats #vercount_value_site_uv{color:var(--rose);font-weight:700;font-variant-numeric:tabular-nums}
+.visit-stats .visit-en{font-size:10.5px;opacity:.78}
+.banner{display:none;background:#fff6e0;border:1px solid #f0d79a;color:#8a6a1f;border-radius:12px;padding:9px 13px;font-size:12.5px;margin-top:12px}
+.banner .en-sub{font-size:11.5px;color:#8a6a1f;opacity:.85}
+.cover-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 17px;font-size:13.5px;line-height:1.3;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--blush);box-shadow:0 4px 14px rgba(180,110,120,.14)}
+.btn.primary{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
+.btn .btn-en{font-size:10.5px;opacity:.72;letter-spacing:.03em}
+.cover-foot{margin-top:18px;font-size:11.5px;color:var(--sub);opacity:.82}
+.cover-foot .en-sub{font-size:10.5px;opacity:.8;margin-top:1px}
+
+/* 通话 */
+.calls-intro{font-size:14px;color:var(--sub);margin:-2px 0 16px}
+.calls-intro .en-sub{font-size:12.5px;margin-top:2px}
+.callgrid{grid-template-columns:repeat(3,1fr)}
+.callcard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 10px;text-align:center}
+.callcard .num{font-size:22px;font-weight:700;color:var(--rose);font-variant-numeric:tabular-nums;line-height:1.4}
+.callcard .num.num-date{font-size:20px;letter-spacing:.01em}
+.callcard .lbl{font-size:12.5px;color:var(--sub);margin-top:4px}
+.callcard .lbl-en{font-size:9.5px;color:var(--sub);margin-top:1px;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
+.callcard .sub{font-size:11px;color:var(--sub);opacity:.78;margin-top:2px}
+
+/* 关系阶段 */
+.phase{position:relative;padding-left:24px;margin-bottom:12px}
+.phase::before{content:"";position:absolute;left:6px;top:6px;bottom:-10px;width:2px;background:var(--line)}
+.phase:last-child::before{display:none}
+.phase::after{content:"";position:absolute;left:1px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--rose-soft)}
+.phase .date{color:var(--rose);font-size:12.5px;font-weight:600;letter-spacing:.04em}
+.phase h3{font-size:15px;margin:1px 0 2px}
+.phase h3 .en-inline{font-size:11.5px;color:var(--sub);font-weight:500;margin-left:6px;letter-spacing:.02em;opacity:.8}
+.phase p{font-size:13.5px;opacity:.9;line-height:1.6}
+.phase p.en-sub{font-size:12.5px;margin-top:1px;opacity:.8}
+
+/* 共同点 / 以后 */
+.fategrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fate{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:11px 15px;font-size:14px}
+.fate::before{content:"·";color:var(--rose);font-weight:700;margin-right:8px}
+.fate .en-sub{font-size:12px;margin-top:1px;opacity:.8}
+.fut{display:grid;gap:9px}
+.fut .item{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 15px}
+.fut .tag2{display:inline-block;background:var(--rose-soft);color:var(--rose);font-size:12px;padding:2px 10px;border-radius:10px;margin-bottom:4px}
+.fut .tag2 .tag-en{font-size:10.5px;opacity:.72;margin-left:4px;font-weight:500}
+.fut .item p{font-size:13.5px;line-height:1.6}
+.fut .item p.en-sub{font-size:12.5px;margin-top:1px;opacity:.8}
+
+/* 约定清单入口 */
+.cta-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:28px 24px;text-align:center}
+.cta-card h2{justify-content:center;font-size:23px}
+.cta-card .cta-desc{font-size:14px;color:var(--sub);max-width:560px;margin:4px auto 16px}
+.cta-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:20px}
+.cta-mini span{font-size:12px;color:var(--rose);background:var(--rose-soft);border-radius:999px;padding:4px 11px}
+
+/* 待办页 */
+.page-title{font-size:31px;letter-spacing:.5px;color:var(--ink)}
+.page-title .title-en{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);font-weight:500;margin-top:6px;opacity:.75}
+.todo-intro{font-size:14px;color:var(--sub);margin:10px 0 4px}
+.todo-intro .en-sub{font-size:12.5px;margin-top:2px}
+.todo-cover-intro{max-width:620px;font-size:14.5px;line-height:1.7}
+.todo-progress-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 16px;margin:16px 0 10px;max-width:560px}
+.progress-row{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--sub)}
+.progress-row strong{font-size:22px;color:var(--rose);font-variant-numeric:tabular-nums;line-height:1}
+.progress-row .of{font-size:13px}
+.progress-en{font-size:10px;letter-spacing:.07em;text-transform:uppercase;opacity:.6;margin-left:auto}
+.progress-track{height:5px;background:var(--rose-soft);border-radius:99px;margin-top:8px;overflow:hidden}
+#todo-bar{display:block;height:100%;width:0;background:var(--rose);border-radius:99px;transition:width .25s ease}
+.todo-hint{font-size:11.5px;color:var(--sub);opacity:.82}
+.todo-hint .en-sub{font-size:10.5px;margin-top:1px}
+.group-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 20px}
+.group-card{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 8px;cursor:pointer;text-align:center;transition:transform .15s,border-color .15s,box-shadow .15s}
+.group-card:hover{transform:translateY(-2px);border-color:var(--blush);box-shadow:0 5px 16px rgba(180,110,120,.14)}
+.group-card .gc-label{display:block;font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+.group-card .gc-en{display:block;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);opacity:.7;margin-top:1px}
+.group-card .gc-count{display:inline-block;margin-top:6px;font-size:11px;color:var(--rose);background:var(--rose-soft);padding:1px 8px;border-radius:99px}
+.todo-list{display:grid;gap:8px}
+.todo-item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:10px 13px;cursor:pointer;border:1px solid transparent;transition:border-color .15s ease,opacity .15s ease,transform .15s ease}
+.todo-item:hover{border-color:var(--line)}
+.todo-item input{appearance:none;-webkit-appearance:none;width:19px;height:19px;min-width:19px;margin-top:2px;border:1.5px solid var(--blush);border-radius:50%;background:#fff;cursor:pointer;position:relative;flex:none}
+.todo-item input:checked{background:var(--rose);border-color:var(--rose)}
+.todo-item input:checked::after{content:"✓";position:absolute;left:3px;top:-2px;color:#fff;font-size:14px;font-weight:700;line-height:1.5}
+.todo-item .todo-body{flex:1;min-width:0}
+.todo-title{font-size:14px;font-weight:600;display:block;line-height:1.5}
+.todo-title .en-inline{font-size:12px;font-weight:500;color:var(--sub);margin-left:6px;letter-spacing:.01em}
+.todo-note{font-size:12.5px;opacity:.88;margin-top:1px;display:block;line-height:1.55}
+.todo-note .en-sub{font-size:11.5px;margin-top:1px;opacity:.8}
+.todo-item.done{opacity:.6}
+.todo-item.done .todo-title{text-decoration:line-through}
+.todo-item.done .todo-title .en-inline{text-decoration:none}
+
+/* 翻页条 */
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(253,247,245,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.pager-wrap{max-width:920px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pager-btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;min-width:102px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:13px;line-height:1.2;white-space:nowrap;transition:border-color .15s,background .15s,transform .15s}
+.pager-btn:hover:not(:disabled){border-color:var(--blush);transform:translateY(-1px)}
+.pager-btn.primary{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
+.pager-btn:disabled{opacity:.34;cursor:default;transform:none}
+.pager-sub{font-size:9.5px;opacity:.64;letter-spacing:.04em}
+.pager-mid{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.dots{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center}
+.dot{width:6px;height:6px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .2s}
+.dot.active{width:18px;background:var(--rose)}
+.page-num{font-size:11px;color:var(--sub);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.readbar{height:2px;background:transparent}
+#readbar-fill{display:block;height:2px;width:0;background:linear-gradient(90deg,var(--blush),var(--rose));transition:width .3s ease}
+
+@media(max-width:700px){
+  .topbar .bar{padding:9px 12px;gap:6px}
+  .brand{font-size:13.5px}
+  .topnav button,.topnav a{padding:5px 8px;font-size:12px}
+  .deck{padding:68px 15px 96px}
+  .slide-inner{min-height:calc(100vh - 164px)}
+  .hero h1{font-size:27px}
+  .stats,.callgrid{grid-template-columns:repeat(2,1fr)}
+  .stat .num{font-size:22px}
+  .callcard .num{font-size:19px}
+  .callcard .num.num-date{font-size:17px}
+  .fategrid{grid-template-columns:1fr}
+  .group-cards{grid-template-columns:repeat(2,1fr)}
+  .group-cards .group-card:last-child:nth-child(odd){grid-column:span 2}
+  .pager-wrap{padding:8px 12px;gap:8px}
+  .pager-btn{min-width:84px;padding:7px 10px;font-size:12px}
+  .pager-sub{display:none}
+  .dots{display:none}
+  .todo-title .en-inline{display:block;margin-left:0}
+  .top-progress{font-size:11px;padding:3px 8px}
+  .top-progress strong{font-size:13px}
+  .slide-head{flex-direction:column;gap:2px}
+  h2{font-size:20px}
+  .phase p{font-size:13px}
+  .phase p.en-sub{font-size:12px}
+  .page-title{font-size:26px}
+}
+@media(max-width:430px){
+  .brand .brand-long{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="bar">
+  <a class="brand" href="index.html">Eric <span class="amp">&amp;</span> Charlotte</a>
+  <nav class="topnav" aria-label="页面导航"><a href="index.html">首页<span class="nav-en">Home</span></a>
+    <span class="active">约定清单<span class="nav-en">To-Do List</span></span></nav><span class="top-progress">已打卡 <strong data-todo-count>0</strong> / <span data-todo-total>41</span></span>
+</div></header>
+<main class="deck" id="deck">
+<section class="slide active" data-slide="0" data-nav="todo" id="todo-cover">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 01 / 11</span></p>
+    <h1 class="page-title">我们的约定清单<span class="title-en">Our To-Do List</span></h1>
+    <p class="todo-intro todo-cover-intro">你约我去过的地方、想一起尝的味道、想一起做的小事，都收在这里。每完成一件，我们就一起勾掉一件。<span class="en-sub">The places you invited me to, the flavors we want to try together, and the little things we want to do — all in one list. We'll check them off together, one by one.</span></p>
+    <div class="todo-progress-card">
+      <div class="progress-row"><span>已打卡</span><strong data-todo-count>0</strong><span class="of">/ <span data-todo-total>41</span></span><span class="progress-en">Checked</span></div>
+      <div class="progress-track"><span id="todo-bar"></span></div>
+    </div>
+    <p class="todo-hint">勾选只保存在当前设备<span class="en-sub">Checkmarks are saved on this device only</span></p>
+    <div class="group-cards"><button type="button" class="group-card" data-goto-group="food"><span class="gc-label">吃</span><span class="gc-en">Eat</span><span class="gc-count">15 件</span></button><button type="button" class="group-card" data-goto-group="drinks"><span class="gc-label">喝</span><span class="gc-en">Drink</span><span class="gc-count">10 件</span></button><button type="button" class="group-card" data-goto-group="do"><span class="gc-label">玩</span><span class="gc-en">Do</span><span class="gc-count">6 件</span></button><button type="button" class="group-card" data-goto-group="shop"><span class="gc-label">买</span><span class="gc-en">Shop</span><span class="gc-count">3 件</span></button><button type="button" class="group-card" data-goto-group="future"><span class="gc-label">2027 中国行</span><span class="gc-en">China 2027</span><span class="gc-count">7 件</span></button></div>
+    <div class="cover-cta">
+      <button type="button" class="btn primary" data-next data-next-label="下一页" data-end-label="回到开头"><span class="pager-label">开始看清单</span><span class="btn-en">Start</span> →</button>
+      <a class="btn" href="index.html">← 返回首页<span class="btn-en">Home</span></a>
+    </div>
+  </div>
+</section><section class="slide" data-slide="1" data-nav="todo" data-group="food">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 02 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>吃<span class="h2-en">Eat</span></h2>
+        <p class="part-tag">把想尝的味道，一件件约上。<span class="en-sub">The flavors we want to try, one by one.</span></p>
+      </div>
+      <span class="part-pill">第 1 / 3 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="food-01" data-done="0"><span class="todo-body"><span class="todo-title">Pizza 4P's</span><span class="todo-note">披萨和意大利面，我们约好的一顿晚餐。<span class="en-sub">Pizza and pasta — a dinner we have planned.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-02" data-done="0"><span class="todo-body"><span class="todo-title">越南河粉<span class="en-inline">Vietnamese Phở</span></span><span class="todo-note">见面后的第一碗河粉，要先一起尝。<span class="en-sub">Our first bowl once we meet — top of the list.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-03" data-done="0"><span class="todo-body"><span class="todo-title">韩式辣面<span class="en-inline">Korean Spicy Noodles</span></span><span class="todo-note">从 0 级辣开始，一起挑战。<span class="en-sub">Starting at level 0 spice — a little challenge for us.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-04" data-done="0"><span class="todo-body"><span class="todo-title">韩式金枪鱼拌饭 &amp; 烤肉<span class="en-inline">Tuna Bibimbap &amp; Korean BBQ</span></span><span class="todo-note">两样都想尝，是你在聊天里点名想吃的。<span class="en-sub">Tuna bibimbap and Korean BBQ — both on your must-try list.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-05" data-done="0"><span class="todo-body"><span class="todo-title">我常吃的面条<span class="en-inline">The Noodles I Often Eat</span></span><span class="todo-note">想让你尝尝我常吃的那一碗，我们说好一起去吃。<span class="en-sub">I'd love you to try the noodles I often eat — we've agreed to go together.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="2" data-nav="todo" data-group="food">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 03 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>吃<span class="h2-en">Eat</span></h2>
+        <p class="part-tag">把想尝的味道，一件件约上。<span class="en-sub">The flavors we want to try, one by one.</span></p>
+      </div>
+      <span class="part-pill">第 2 / 3 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="food-06" data-done="0"><span class="todo-body"><span class="todo-title">住处早餐的越南菜<span class="en-inline">Vietnamese Breakfast at Our Stay</span></span><span class="todo-note">你说早上一定要试试这顿越南早餐。<span class="en-sub">You say we have to try this Vietnamese breakfast in the morning.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-07" data-done="0"><span class="todo-body"><span class="todo-title">Tường Phong 甜品<span class="en-inline">Tường Phong Desserts</span></span><span class="todo-note">雪耳红枣、椰香豆腐、甜茶鸡蛋，样样都想点。<span class="en-sub">Snow fungus with red dates, coconut tofu, sweet tea egg — we want them all.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-08" data-done="0"><span class="todo-body"><span class="todo-title">越南春卷<span class="en-inline">Vietnamese Spring Rolls</span></span><span class="todo-note">你说来了一定要尝的本地味道。<span class="en-sub">A local flavor you say we must try.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-09" data-done="0"><span class="todo-body"><span class="todo-title">海底捞火锅<span class="en-inline">Haidilao Hot Pot</span></span><span class="todo-note">热气腾腾的一餐，留到某个晚上。<span class="en-sub">A warm, bubbling hot pot dinner — saved for one of our evenings.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-10" data-done="0"><span class="todo-body"><span class="todo-title">三文鱼寿司 &amp; 鳗鱼饭<span class="en-inline">Salmon Sushi &amp; Eel Rice</span></span><span class="todo-note">你喜欢的日料，随时可以安排。<span class="en-sub">Your favorite Japanese food — easy to fit into any day.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="3" data-nav="todo" data-group="food">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 04 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>吃<span class="h2-en">Eat</span></h2>
+        <p class="part-tag">把想尝的味道，一件件约上。<span class="en-sub">The flavors we want to try, one by one.</span></p>
+      </div>
+      <span class="part-pill">第 3 / 3 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="food-11" data-done="0"><span class="todo-body"><span class="todo-title">Bún riêu 蟹肉酸汤米粉<span class="en-inline">Bún riêu Crab Noodle Soup</span></span><span class="todo-note">你分享过的本地味道，想一起尝。<span class="en-sub">A local dish you shared — we want to try it together.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-12" data-done="0"><span class="todo-body"><span class="todo-title">越南必吃早餐<span class="en-inline">A Must-Try Vietnamese Breakfast</span></span><span class="todo-note">你强烈推荐的那一家，名字先留个谜。<span class="en-sub">A strong recommendation from you — name still a mystery.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-13" data-done="0"><span class="todo-body"><span class="todo-title">步行街的水族馆餐厅<span class="en-inline">Aquarium Restaurant on the Walking Street</span></span><span class="todo-note">你深夜发来的宝藏餐厅，等着我们打卡。<span class="en-sub">A hidden gem you sent late at night — waiting for us to visit.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-14" data-done="0"><span class="todo-body"><span class="todo-title">The 350 蛋糕店<span class="en-inline">The 350 Cake Shop</span></span><span class="todo-note">你心里的第一名蛋糕店。<span class="en-sub">Your No.1 cake shop.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="food-15" data-done="0"><span class="todo-body"><span class="todo-title">有院子的餐厅<span class="en-inline">A Restaurant with a Courtyard</span></span><span class="todo-note">要提前订位，留着一个慢慢找的夜晚。<span class="en-sub">Needs a reservation — a plan for a slow evening.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="4" data-nav="todo" data-group="drinks">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 05 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>喝<span class="h2-en">Drink</span></h2>
+        <p class="part-tag">一杯一杯，慢慢喝。<span class="en-sub">One cup at a time.</span></p>
+      </div>
+      <span class="part-pill">第 1 / 2 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="drink-01" data-done="0"><span class="todo-body"><span class="todo-title">Highlands Coffee</span><span class="todo-note">莲花茶、滴漏咖啡、桃子茶，都想喝。<span class="en-sub">Lotus tea, drip coffee, peach tea — all on our list.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-02" data-done="0"><span class="todo-body"><span class="todo-title">桃子茶<span class="en-inline">Peach Tea</span></span><span class="todo-note">你说夜里散步时喝最合适。<span class="en-sub">Best enjoyed on an evening walk, you say.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-03" data-done="0"><span class="todo-body"><span class="todo-title">巧克力炸弹<span class="en-inline">Chocolate Bomb</span></span><span class="todo-note">热牛奶里慢慢化开的巧克力球。<span class="en-sub">A chocolate ball melting slowly into warm milk.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-04" data-done="0"><span class="todo-body"><span class="todo-title">芝士抹茶<span class="en-inline">Cheese Matcha</span></span><span class="todo-note">圆滚滚的抹茶特调，你说一定要试。<span class="en-sub">A round matcha special you say we must try.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-05" data-done="0"><span class="todo-body"><span class="todo-title">教堂与剧院夜游 + 草莓茶<span class="en-inline">Cathedral &amp; Opera House Walk + Strawberry Tea</span></span><span class="todo-note">夜里沿着老城走走，再喝一杯草莓茶。<span class="en-sub">A night stroll through the old quarter, with a cup of strawberry tea.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="5" data-nav="todo" data-group="drinks">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 06 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>喝<span class="h2-en">Drink</span></h2>
+        <p class="part-tag">一杯一杯，慢慢喝。<span class="en-sub">One cup at a time.</span></p>
+      </div>
+      <span class="part-pill">第 2 / 2 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="drink-06" data-done="0"><span class="todo-body"><span class="todo-title">藏在巷子里的鸡尾酒吧<span class="en-inline">A Hidden Cocktail Bar</span></span><span class="todo-note">安静的小酒吧，不是夜店；无酒精也 OK。<span class="en-sub">A quiet little bar, not a nightclub; non-alcoholic is fine too.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-07" data-done="0"><span class="todo-body"><span class="todo-title">巨大泰迪熊咖啡店<span class="en-inline">Café with a Giant Teddy Bear</span></span><span class="todo-note">你指着说我们会去的那一家。<span class="en-sub">The one you pointed to and said we would visit.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-08" data-done="0"><span class="todo-body"><span class="todo-title">咖啡馆的柚子茶<span class="en-inline">Pomelo Tea at a Café</span></span><span class="todo-note">一小杯柚子茶，喝不完的留给对方。<span class="en-sub">A small cup of pomelo tea — whoever cannot finish shares it.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-09" data-done="0"><span class="todo-body"><span class="todo-title">甘草茶<span class="en-inline">Licorice Tea</span></span><span class="todo-note">你喜欢的小众茶，遇到就尝。<span class="en-sub">An uncommon tea you love — try it if we come across it.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="drink-10" data-done="0"><span class="todo-body"><span class="todo-title">奶茶探店<span class="en-inline">Milk Tea Tasting</span></span><span class="todo-note">每个牌子只尝一两口，剩下的分着喝。<span class="en-sub">Just a sip or two from each brand, sharing the rest.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="6" data-nav="todo" data-group="do">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 07 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>玩<span class="h2-en">Do</span></h2>
+        <p class="part-tag">想一起做的小事，慢慢完成。<span class="en-sub">The little things we want to do together.</span></p>
+      </div>
+      <span class="part-pill">第 1 / 2 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="do-01" data-done="0"><span class="todo-body"><span class="todo-title">《复仇者联盟5：毁灭日》<span class="en-inline">Avengers: Doomsday</span></span><span class="todo-note">Gold Class 贵宾厅，英文字幕，一起看一场漫威。<span class="en-sub">Gold Class, English subtitles — a Marvel movie together.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="do-02" data-done="0"><span class="todo-body"><span class="todo-title">草地野餐<span class="en-inline">Picnic on the Lawn</span></span><span class="todo-note">带上野餐布，在树荫下待一下午。<span class="en-sub">Bring a blanket and spend an afternoon under the trees.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="do-03" data-done="0"><span class="todo-body"><span class="todo-title">傍晚的步行街<span class="en-inline">An Evening on the Walking Street</span></span><span class="todo-note">晚饭后散步，看水上的游船。<span class="en-sub">A post-dinner stroll and watching boats go by.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="7" data-nav="todo" data-group="do">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 08 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>玩<span class="h2-en">Do</span></h2>
+        <p class="part-tag">想一起做的小事，慢慢完成。<span class="en-sub">The little things we want to do together.</span></p>
+      </div>
+      <span class="part-pill">第 2 / 2 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="do-04" data-done="0"><span class="todo-body"><span class="todo-title">一起做蛋糕<span class="en-inline">Bake a Cake Together</span></span><span class="todo-note">你主动约的手作课。<span class="en-sub">A hands-on date you suggested.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="do-05" data-done="0"><span class="todo-body"><span class="todo-title">一起做陶器<span class="en-inline">Make Pottery Together</span></span><span class="todo-note">你提过的手作体验。<span class="en-sub">A craft experience you mentioned.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="do-06" data-done="0"><span class="todo-body"><span class="todo-title">草莓园与葡萄园<span class="en-inline">Strawberry Farm &amp; Vineyards</span></span><span class="todo-note">大叻的下一站，想一起去摘草莓。<span class="en-sub">Next stop Da Lat — picking strawberries together.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="8" data-nav="todo" data-group="shop">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 09 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>买<span class="h2-en">Shop</span></h2>
+        <p class="part-tag">一起挑喜欢的东西。<span class="en-sub">Picking out little things we love, together.</span></p>
+      </div>
+      <span class="part-pill">共 3 件</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="shop-01" data-done="0"><span class="todo-body"><span class="todo-title">挑一件大衣<span class="en-inline">Pick Out a Coat</span></span><span class="todo-note">一起去优衣库挑件大衣。<span class="en-sub">A trip to Uniqlo to pick out a coat.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="shop-02" data-done="0"><span class="todo-body"><span class="todo-title">挑一条项链<span class="en-inline">Pick Out a Necklace</span></span><span class="todo-note">你想挑一条小天鹅项链，再一起戴上看看。<span class="en-sub">You want to pick a swan necklace and try it on together.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="shop-03" data-done="0"><span class="todo-body"><span class="todo-title">Charles &amp; Keith 蕾丝包<span class="en-inline">Charles &amp; Keith Lace Bag</span></span><span class="todo-note">你发来粉色蕾丝款，说想要这个品牌的包包。<span class="en-sub">A pink lace style you sent — a Charles &amp; Keith bag you'd love.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="9" data-nav="todo" data-group="future">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 10 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>2027 中国行<span class="h2-en">China 2027</span></h2>
+        <p class="part-tag">2027，等你来中国。<span class="en-sub">2027 — when you come to China.</span></p>
+      </div>
+      <span class="part-pill">第 1 / 2 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="future-01" data-done="0"><span class="todo-body"><span class="todo-title">一起去游乐园<span class="en-inline">A Day at the Theme Park</span></span><span class="todo-note">你一直想去的游乐园，安排进 2027 年的中国行。<span class="en-sub">The theme park you've always wanted to visit — planned for our 2027 China trip.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="future-02" data-done="0"><span class="todo-body"><span class="todo-title">去一座新城市走走<span class="en-inline">Explore a New City</span></span><span class="todo-note">2027 中国行想去的一座城，慢慢走。<span class="en-sub">A city on our list for the 2027 China trip — to explore slowly.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="future-03" data-done="0"><span class="todo-body"><span class="todo-title">去一座熟悉的城市<span class="en-inline">Visit a City Close to Us</span></span><span class="todo-note">2027 中国行，你也想看看我们熟悉的地方。<span class="en-sub">On the 2027 China trip, you'd also like to see a city close to our everyday life.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="future-04" data-done="0"><span class="todo-body"><span class="todo-title">Molly Tea 茉莉奶白<span class="en-inline">Molly Tea</span></span><span class="todo-note">你最爱的奶茶之一，来中国喝一杯。<span class="en-sub">One of your favorite milk teas — a cup to share in China.</span></span></span></label></div>
+  </div>
+</section><section class="slide" data-slide="10" data-nav="todo" data-group="future">
+  <div class="slide-inner">
+    <p class="eyebrow">OUR TO-DO LIST <span class="eyebrow-en">· 11 / 11</span></p>
+    <div class="slide-head">
+      <div>
+        <h2>2027 中国行<span class="h2-en">China 2027</span></h2>
+        <p class="part-tag">2027，等你来中国。<span class="en-sub">2027 — when you come to China.</span></p>
+      </div>
+      <span class="part-pill">第 2 / 2 页</span>
+    </div>
+    <div class="todo-list"><label class="todo-item"><input type="checkbox" data-todo-id="future-05" data-done="0"><span class="todo-body"><span class="todo-title">Heytea 喜茶<span class="en-inline">Heytea</span></span><span class="todo-note">你喜欢的味道，来中国一起喝一杯。<span class="en-sub">A flavor you love — a cup to share in China.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="future-06" data-done="0"><span class="todo-body"><span class="todo-title">中国美食清单<span class="en-inline">Chinese Food Wishlist</span></span><span class="todo-note">小笼包、烤鸭、椰子鸡、蛋挞、港式点心、珍珠奶茶。<span class="en-sub">Xiao long bao, roast duck, coconut chicken, egg tarts, dim sum, bubble tea.</span></span></span></label><label class="todo-item"><input type="checkbox" data-todo-id="future-07" data-done="0"><span class="todo-body"><span class="todo-title">螺蛳粉<span class="en-inline">Luosifen</span></span><span class="todo-note">你点名要试的特别味道。<span class="en-sub">A bold flavor you've specifically asked us to try.</span></span></span></label></div>
+  </div>
+</section>
+</main>
+<div class="pager" role="navigation" aria-label="翻页">
+  <div class="readbar"><span id="readbar-fill"></span></div>
+  <div class="pager-wrap">
+    <button type="button" class="pager-btn" data-prev>← 上一页<span class="pager-sub">Prev</span></button>
+    <div class="pager-mid">
+      <div class="dots" id="dots"><button type="button" class="dot" data-dot="0" aria-label="第 1 页"></button><button type="button" class="dot" data-dot="1" aria-label="第 2 页"></button><button type="button" class="dot" data-dot="2" aria-label="第 3 页"></button><button type="button" class="dot" data-dot="3" aria-label="第 4 页"></button><button type="button" class="dot" data-dot="4" aria-label="第 5 页"></button><button type="button" class="dot" data-dot="5" aria-label="第 6 页"></button><button type="button" class="dot" data-dot="6" aria-label="第 7 页"></button><button type="button" class="dot" data-dot="7" aria-label="第 8 页"></button><button type="button" class="dot" data-dot="8" aria-label="第 9 页"></button><button type="button" class="dot" data-dot="9" aria-label="第 10 页"></button><button type="button" class="dot" data-dot="10" aria-label="第 11 页"></button></div>
+      <div class="page-num"><span id="page-now">01</span> / <span id="page-total">11</span></div>
+    </div>
+    <button type="button" class="pager-btn primary" data-next data-next-label="下一页" data-end-label="回到开头"><span class="pager-label">下一页</span><span class="pager-sub">Next</span> →</button>
+  </div>
+</div>
+<script>
+function initDeck(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  if(!slides.length) return null;
+  var current = 0;
+  var nowEl = document.getElementById('page-now');
+  var totalEl = document.getElementById('page-total');
+  var fillEl = document.getElementById('readbar-fill');
+  if(totalEl) totalEl.textContent = (slides.length < 10 ? '0' : '') + slides.length;
+  var dots = Array.prototype.slice.call(document.querySelectorAll('[data-dot]'));
+  var prevBtns = Array.prototype.slice.call(document.querySelectorAll('[data-prev]'));
+  var nextBtns = Array.prototype.slice.call(document.querySelectorAll('[data-next]'));
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function parseHash(){
+    var m = /^#slide-(\d+)$/.exec(location.hash || '');
+    if(!m) return 0;
+    var n = parseInt(m[1], 10) - 1;
+    return (n >= 0 && n < slides.length) ? n : 0;
+  }
+  function paint(){
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === current); });
+    if(nowEl) nowEl.textContent = pad(current + 1);
+    dots.forEach(function(d, i){ d.classList.toggle('active', i === current); });
+    if(fillEl) fillEl.style.width = String(((current + 1) / slides.length) * 100) + '%';
+    var nav = slides[current].getAttribute('data-nav') || '';
+    Array.prototype.slice.call(document.querySelectorAll('[data-goto]')).forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-goto') === nav);
+    });
+    prevBtns.forEach(function(b){ b.disabled = current === 0; });
+    nextBtns.forEach(function(b){
+      if(!b.classList.contains('pager-btn')) return;
+      var atEnd = current === slides.length - 1;
+      var label = b.querySelector('.pager-label');
+      var sub = b.querySelector('.pager-sub');
+      if(label) label.textContent = atEnd ? (b.getAttribute('data-end-label') || '回到开头') : (b.getAttribute('data-next-label') || '下一页');
+      if(sub) sub.textContent = atEnd ? 'Start over' : 'Next';
+    });
+  }
+  function go(n, updateHash){
+    if(n < 0) n = 0;
+    if(n >= slides.length) n = slides.length - 1;
+    current = n;
+    paint();
+    if(updateHash){
+      try{ history.replaceState(null, '', '#slide-' + (current + 1)); }
+      catch(e){ try{ location.hash = 'slide-' + (current + 1); }catch(e2){} }
+    }
+    try{ window.scrollTo({top:0, behavior:'smooth'}); }
+    catch(e){ window.scrollTo(0, 0); }
+  }
+  function next(){ if(current >= slides.length - 1) go(0, true); else go(current + 1, true); }
+  function prev(){ if(current > 0) go(current - 1, true); }
+  prevBtns.forEach(function(b){ b.addEventListener('click', prev); });
+  nextBtns.forEach(function(b){ b.addEventListener('click', next); });
+  dots.forEach(function(d, i){ d.addEventListener('click', function(){ go(i, true); }); });
+  Array.prototype.slice.call(document.querySelectorAll('[data-goto]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var nav = b.getAttribute('data-goto');
+      var s = document.querySelector('.slide[data-nav="' + nav + '"]');
+      if(s){ var i = slides.indexOf(s); if(i >= 0) go(i, true); }
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('[data-goto-group]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var g = b.getAttribute('data-goto-group');
+      var s = document.querySelector('.slide[data-group="' + g + '"]');
+      if(s){ var i = slides.indexOf(s); if(i >= 0) go(i, true); }
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    var t = e.target;
+    if(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    else if(e.key === ' '){ if(t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return; e.preventDefault(); next(); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0, true); }
+    else if(e.key === 'End'){ e.preventDefault(); go(slides.length - 1, true); }
+  });
+  var sx = null, sy = null;
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if(Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      if(dx < 0) next(); else prev();
+    }
+    sx = null; sy = null;
+  }, {passive:true});
+  current = parseHash();
+  paint();
+  window.addEventListener('hashchange', function(){
+    var n = parseHash();
+    if(n !== current){ current = n; paint(); }
+  });
+  return {go:go, next:next, prev:prev, slides:slides};
+}
+
+(function(){
+  initDeck();
+  (function(){
+    var KEY = 'op-todo-v1';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-todo-id]'));
+    if(!boxes.length) return;
+    var countEls = Array.prototype.slice.call(document.querySelectorAll('[data-todo-count]'));
+    var totalEls = Array.prototype.slice.call(document.querySelectorAll('[data-todo-total]'));
+    var bar = document.getElementById('todo-bar');
+    function read(){
+      try{ return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ return {}; }
+    }
+    function write(m){
+      try{ localStorage.setItem(KEY, JSON.stringify(m)); }catch(e){}
+    }
+    function paintBox(b){
+      var item = b.closest ? b.closest('.todo-item') : b.parentNode;
+      if(item) item.classList.toggle('done', b.checked);
+    }
+    function updateCount(){
+      var n = boxes.filter(function(b){ return b.checked; }).length;
+      countEls.forEach(function(el){ el.textContent = n; });
+      totalEls.forEach(function(el){ el.textContent = boxes.length; });
+      if(bar) bar.style.width = (boxes.length ? (n / boxes.length * 100) : 0) + '%';
+    }
+    var saved = read();
+    boxes.forEach(function(b){
+      var id = b.getAttribute('data-todo-id');
+      if(Object.prototype.hasOwnProperty.call(saved, id)) b.checked = !!saved[id];
+      else b.checked = b.getAttribute('data-done') === '1';
+      paintBox(b);
+      b.addEventListener('change', function(){
+        var m = read();
+        m[id] = b.checked;
+        write(m);
+        paintBox(b);
+        updateCount();
+      });
+    });
+    updateCount();
+  })();
+})();
+</script>
+</body>
+</html>

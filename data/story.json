@@ -1,5 +1,5 @@
 {
-  "schema": 4,
+  "schema": 5,
   "title": "Eric & Charlotte",
   "subtitle": {
     "zh": "我们的故事",
@@ -21,43 +21,43 @@
       "date": "2026.09.02",
       "title": "相遇",
       "title_en": "How We Met",
-      "line": "下午四点半，我们第一次在语言交换软件里相遇——是她先发来的第一条消息。后来她说，那是直觉。",
-      "line_en": "At 4:30 in the afternoon, we met on a language-exchange app — she sent the first message. Later she said it was intuition."
+      "line": "下午四点半，我们第一次在语言交换软件里相遇——是你先发来的第一条消息。后来你说，那是直觉。",
+      "line_en": "At 4:30 in the afternoon, we met on a language-exchange app — you sent the first message. Later you said it was intuition."
     },
     {
       "date": "2026.09.20",
       "title": "加上好友",
       "title_en": "Adding Each Other",
-      "line": "那一个月，她为了录教学视频，手机存储不够，把 Yeetalk 删了又装十几次；断联近一周后，她突然回来要了微信，几天后才在 9 月 20 日凌晨真正加上。",
-      "line_en": "That month, her phone ran out of storage while recording teaching videos, so she deleted and reinstalled Yeetalk more than a dozen times. After nearly a week of silence, she suddenly came back for our WeChat; a few days later, in the early hours of September 20, we finally connected."
+      "line": "那一个月，你为了录教学视频，手机存储总是不够，只好把 Yeetalk 删了又装十几次；断联近一周后，你突然回来要了微信，几天后，我们在 9 月 20 日凌晨真正加上了彼此。",
+      "line_en": "That month, your phone kept running out of storage while recording teaching videos, so you deleted and reinstalled Yeetalk more than a dozen times. After nearly a week of silence, you suddenly came back for our WeChat; a few days later, in the early hours of September 20, we finally connected."
     },
     {
       "date": "2026.09.25",
       "title": "第一句「我爱你」",
       "title_en": "First “I Love You”",
-      "line": "深夜十一点，她用中文说出了第一句「我爱你」；在那之前，还引了夏目漱石的「月色真美」。",
-      "line_en": "At eleven at night, she said “I love you” in Chinese for the first time. Just before that, she quoted Natsume Sōseki's “The moon is beautiful, isn't it.”"
+      "line": "深夜十一点，你用中文说出了第一句「我爱你」；在那之前，还引了夏目漱石的「月色真美」。",
+      "line_en": "At eleven at night, you said “I love you” in Chinese for the first time. Just before that, you quoted Natsume Sōseki's “The moon is beautiful, isn't it.”"
     },
     {
       "date": "2026.10.08",
       "title": "第一次语音通话",
       "title_en": "First Voice Call",
-      "line": "下午三点四十八分，我在培训机构，怕打扰到别人，坐电梯到地库，主动拨出了我们的第一通语音电话——聊了十六分钟。",
-      "line_en": "At 3:48 in the afternoon, I was at a training center; not wanting to disturb anyone, I took the elevator to the basement and made our first voice call — we talked for sixteen minutes."
+      "line": "下午三点四十八分，我在培训机构，为了找个安静的地方，坐电梯到地库，拨出了我们的第一通语音电话——我们聊了十六分钟。",
+      "line_en": "At 3:48 in the afternoon, I was at a training center. To find a quiet spot, I took the elevator to the basement and made our first voice call — we talked for sixteen minutes."
     },
     {
       "date": "2026.10.08",
       "title": "确定关系",
       "title_en": "Becoming a Couple",
-      "line": "下午四点二十四分，她问「你愿意和我在一起吗」，我们答「我愿意」。",
-      "line_en": "At 4:24 in the afternoon, she asked, “Will you be with me?” We answered, “I will.”"
+      "line": "下午四点二十四分，你问我愿不愿意和你在一起，我说「我愿意」。",
+      "line_en": "At 4:24 in the afternoon, you asked if I would be with you — I said, “I will.”"
     },
     {
       "date": "2026.12.15",
       "title": "第一次视频通话",
       "title_en": "First Video Call",
-      "line": "晚上十点四十七分，我主动拨去视频，她接起后把镜头转向夜晚的海和满天星星。我们的第一次视频通话，聊了二十分钟。",
-      "line_en": "At 10:47 in the evening, I made the video call; she answered and turned the camera to the sea at night and a sky full of stars. Our first video call lasted twenty minutes."
+      "line": "晚上十点四十七分，我拨去视频，你接起后把镜头转向夜晚的海和满天星星。我们的第一次视频通话，聊了二十分钟。",
+      "line_en": "At 10:47 in the evening, I made the video call; you answered and turned the camera to the sea at night and a sky full of stars. Our first video call lasted twenty minutes."
     },
     {
       "date": "2026.12.22",
@@ -111,30 +111,38 @@
     {
       "tag": "一起旅行",
       "tag_en": "Traveling Together",
-      "text": "下一站是大叻的草莓园——她说，要一起去摘一整天。",
-      "text_en": "Next stop, a strawberry farm in Da Lat — she says we'll pick strawberries all day."
+      "text": "下一站是大叻的草莓园——你说，要一起去摘一整天。",
+      "text_en": "Next stop, a strawberry farm in Da Lat — you say we'll pick strawberries all day."
     },
     {
       "tag": "学对方的语言",
       "tag_en": "Learning Each Other's Language",
-      "text": "我们互相教对方的语言。她学会的第一句中文是「我爱你」。",
-      "text_en": "We teach each other our languages. The first Chinese sentence she learned was “I love you.”"
+      "text": "我们互相教对方的语言。你学会的第一句中文是「我爱你」。",
+      "text_en": "We teach each other our languages. The first Chinese sentence you learned was “I love you.”"
     },
     {
       "tag": "下一次",
       "tag_en": "Next Time",
-      "text": "2027 年，她来中国，我们在这里相见。",
-      "text_en": "In 2027, she will come to China — and we will meet here."
+      "text": "2027 年，你来中国，我们在这里相见。",
+      "text_en": "In 2027, you will come to China — and we will meet here."
     }
   ],
+  "pages": {
+    "index": 7,
+    "todo": 11
+  },
   "todo": {
     "title": {
       "zh": "我们的约定清单",
       "en": "Our To-Do List"
     },
     "intro": {
-      "zh": "她约我们去过的地方、想一起尝的味道、想一起做的小事，都收在这里。每完成一件，就勾掉一件。",
-      "en": "The places she invited us to, the flavors she wants us to try, and the little things she wants us to do — all in one list. One check at a time."
+      "zh": "你约我去过的地方、想一起尝的味道、想一起做的小事，都收在这里。每完成一件，我们就一起勾掉一件。",
+      "en": "The places you invited me to, the flavors we want to try together, and the little things we want to do — all in one list. We'll check them off together, one by one."
+    },
+    "hint": {
+      "zh": "勾选只保存在当前设备",
+      "en": "Checkmarks are saved on this device only"
     },
     "groups": [
       {
@@ -170,24 +178,24 @@
             "id": "food-04",
             "zh": "韩式金枪鱼拌饭 & 烤肉",
             "en": "Tuna Bibimbap & Korean BBQ",
-            "note_zh": "两样都想尝，是她在聊天里点名想吃的。",
-            "note_en": "Tuna bibimbap and Korean BBQ — both on her must-try list.",
+            "note_zh": "两样都想尝，是你在聊天里点名想吃的。",
+            "note_en": "Tuna bibimbap and Korean BBQ — both on your must-try list.",
             "done": false
           },
           {
             "id": "food-05",
             "zh": "我常吃的面条",
             "en": "The Noodles I Often Eat",
-            "note_zh": "她想尝我常吃的那一碗，我们说好一起去吃。",
-            "note_en": "She wants to try the noodles I often eat — we've agreed to go together.",
+            "note_zh": "想让你尝尝我常吃的那一碗，我们说好一起去吃。",
+            "note_en": "I'd love you to try the noodles I often eat — we've agreed to go together.",
             "done": false
           },
           {
             "id": "food-06",
             "zh": "住处早餐的越南菜",
             "en": "Vietnamese Breakfast at Our Stay",
-            "note_zh": "她说早上一定要试试这顿越南早餐。",
-            "note_en": "She says we have to try this Vietnamese breakfast in the morning.",
+            "note_zh": "你说早上一定要试试这顿越南早餐。",
+            "note_en": "You say we have to try this Vietnamese breakfast in the morning.",
             "done": false
           },
           {
@@ -202,8 +210,8 @@
             "id": "food-08",
             "zh": "越南春卷",
             "en": "Vietnamese Spring Rolls",
-            "note_zh": "她说来了一定要尝的本地味道。",
-            "note_en": "A local flavor she says we must try.",
+            "note_zh": "你说来了一定要尝的本地味道。",
+            "note_en": "A local flavor you say we must try.",
             "done": false
           },
           {
@@ -218,40 +226,40 @@
             "id": "food-10",
             "zh": "三文鱼寿司 & 鳗鱼饭",
             "en": "Salmon Sushi & Eel Rice",
-            "note_zh": "她喜欢的日料，随时可以安排。",
-            "note_en": "Her favorite Japanese food — easy to fit into any day.",
+            "note_zh": "你喜欢的日料，随时可以安排。",
+            "note_en": "Your favorite Japanese food — easy to fit into any day.",
             "done": false
           },
           {
             "id": "food-11",
             "zh": "Bún riêu 蟹肉酸汤米粉",
             "en": "Bún riêu Crab Noodle Soup",
-            "note_zh": "她分享过的本地味道，想一起尝。",
-            "note_en": "A local dish she shared; we want to try it together.",
+            "note_zh": "你分享过的本地味道，想一起尝。",
+            "note_en": "A local dish you shared — we want to try it together.",
             "done": false
           },
           {
             "id": "food-12",
             "zh": "越南必吃早餐",
             "en": "A Must-Try Vietnamese Breakfast",
-            "note_zh": "她强烈推荐，名字先留个谜。",
-            "note_en": "A strong recommendation from her — name still a mystery.",
+            "note_zh": "你强烈推荐的那一家，名字先留个谜。",
+            "note_en": "A strong recommendation from you — name still a mystery.",
             "done": false
           },
           {
             "id": "food-13",
             "zh": "步行街的水族馆餐厅",
             "en": "Aquarium Restaurant on the Walking Street",
-            "note_zh": "她深夜发来的宝藏餐厅，等着打卡。",
-            "note_en": "A late-night recommendation she sent — waiting for us to visit.",
+            "note_zh": "你深夜发来的宝藏餐厅，等着我们打卡。",
+            "note_en": "A hidden gem you sent late at night — waiting for us to visit.",
             "done": false
           },
           {
             "id": "food-14",
             "zh": "The 350 蛋糕店",
             "en": "The 350 Cake Shop",
-            "note_zh": "她心里的第一名蛋糕店。",
-            "note_en": "Her No.1 cake shop.",
+            "note_zh": "你心里的第一名蛋糕店。",
+            "note_en": "Your No.1 cake shop.",
             "done": false
           },
           {
@@ -281,8 +289,8 @@
             "id": "drink-02",
             "zh": "桃子茶",
             "en": "Peach Tea",
-            "note_zh": "她说夜里散步时喝最合适。",
-            "note_en": "Best enjoyed on an evening walk, she says.",
+            "note_zh": "你说夜里散步时喝最合适。",
+            "note_en": "Best enjoyed on an evening walk, you say.",
             "done": false
           },
           {
@@ -297,8 +305,8 @@
             "id": "drink-04",
             "zh": "芝士抹茶",
             "en": "Cheese Matcha",
-            "note_zh": "圆滚滚的抹茶特调，她说一定要试。",
-            "note_en": "A round matcha special she insists we try.",
+            "note_zh": "圆滚滚的抹茶特调，你说一定要试。",
+            "note_en": "A round matcha special you say we must try.",
             "done": false
           },
           {
@@ -321,8 +329,8 @@
             "id": "drink-07",
             "zh": "巨大泰迪熊咖啡店",
             "en": "Café with a Giant Teddy Bear",
-            "note_zh": "她指着说我们会去的那家。",
-            "note_en": "The one she pointed to and said we would visit.",
+            "note_zh": "你指着说我们会去的那一家。",
+            "note_en": "The one you pointed to and said we would visit.",
             "done": false
           },
           {
@@ -337,8 +345,8 @@
             "id": "drink-09",
             "zh": "甘草茶",
             "en": "Licorice Tea",
-            "note_zh": "她喜欢的小众茶，遇到就尝。",
-            "note_en": "Her uncommon tea pick — try it if we come across it.",
+            "note_zh": "你喜欢的小众茶，遇到就尝。",
+            "note_en": "An uncommon tea you love — try it if we come across it.",
             "done": false
           },
           {
@@ -384,16 +392,16 @@
             "id": "do-04",
             "zh": "一起做蛋糕",
             "en": "Bake a Cake Together",
-            "note_zh": "她主动约的手作课。",
-            "note_en": "A hands-on date she suggested.",
+            "note_zh": "你主动约的手作课。",
+            "note_en": "A hands-on date you suggested.",
             "done": false
           },
           {
             "id": "do-05",
             "zh": "一起做陶器",
             "en": "Make Pottery Together",
-            "note_zh": "她提过的手作体验。",
-            "note_en": "A craft experience she mentioned.",
+            "note_zh": "你提过的手作体验。",
+            "note_en": "A craft experience you mentioned.",
             "done": false
           },
           {
@@ -423,16 +431,16 @@
             "id": "shop-02",
             "zh": "挑一条项链",
             "en": "Pick Out a Necklace",
-            "note_zh": "她想挑一条小天鹅项链，再一起戴上看看。",
-            "note_en": "She wants to pick a swan necklace and try it on together.",
+            "note_zh": "你想挑一条小天鹅项链，再一起戴上看看。",
+            "note_en": "You want to pick a swan necklace and try it on together.",
             "done": false
           },
           {
             "id": "shop-03",
             "zh": "Charles & Keith 蕾丝包",
             "en": "Charles & Keith Lace Bag",
-            "note_zh": "她发来粉色蕾丝款，说想要这个品牌的包包。",
-            "note_en": "She sent a pink lace style — a Charles & Keith bag she wants.",
+            "note_zh": "你发来粉色蕾丝款，说想要这个品牌的包包。",
+            "note_en": "A pink lace style you sent — a Charles & Keith bag you'd love.",
             "done": false
           }
         ]
@@ -446,8 +454,8 @@
             "id": "future-01",
             "zh": "一起去游乐园",
             "en": "A Day at the Theme Park",
-            "note_zh": "她一直想去的游乐园，安排进 2027 年的中国行。",
-            "note_en": "The theme park she has always wanted to visit — planned for our 2027 China trip.",
+            "note_zh": "你一直想去的游乐园，安排进 2027 年的中国行。",
+            "note_en": "The theme park you've always wanted to visit — planned for our 2027 China trip.",
             "done": false
           },
           {
@@ -462,24 +470,24 @@
             "id": "future-03",
             "zh": "去一座熟悉的城市",
             "en": "Visit a City Close to Us",
-            "note_zh": "2027 中国行，她也想看看我们熟悉的地方。",
-            "note_en": "On the 2027 China trip, she also wants to see a city close to our everyday life.",
+            "note_zh": "2027 中国行，你也想看看我们熟悉的地方。",
+            "note_en": "On the 2027 China trip, you'd also like to see a city close to our everyday life.",
             "done": false
           },
           {
             "id": "future-04",
             "zh": "Molly Tea 茉莉奶白",
             "en": "Molly Tea",
-            "note_zh": "她最爱的奶茶之一，来中国喝一杯。",
-            "note_en": "One of her favorite milk teas — a cup to share in China.",
+            "note_zh": "你最爱的奶茶之一，来中国喝一杯。",
+            "note_en": "One of your favorite milk teas — a cup to share in China.",
             "done": false
           },
           {
             "id": "future-05",
             "zh": "Heytea 喜茶",
             "en": "Heytea",
-            "note_zh": "她喜欢的味道，来中国一起喝一杯。",
-            "note_en": "A flavor she loves — a cup to share in China.",
+            "note_zh": "你喜欢的味道，来中国一起喝一杯。",
+            "note_en": "A flavor you love — a cup to share in China.",
             "done": false
           },
           {
@@ -494,8 +502,8 @@
             "id": "future-07",
             "zh": "螺蛳粉",
             "en": "Luosifen",
-            "note_zh": "她点名要试的特别味道。",
-            "note_en": "A bold flavor she specifically wants us to try.",
+            "note_zh": "你点名要试的特别味道。",
+            "note_en": "A bold flavor you've specifically asked us to try.",
             "done": false
           }
         ]
