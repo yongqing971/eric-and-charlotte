@@ -176,10 +176,10 @@
           },
           {
             "id": "food-05",
-            "zh": "一碗家常面",
-            "en": "A Bowl of Homestyle Noodles",
-            "note_zh": "她想尝的那一碗家常面，我们也想一起分享。",
-            "note_en": "A homestyle bowl she wants to try — one we want to share.",
+            "zh": "我常吃的面条",
+            "en": "The Noodles I Often Eat",
+            "note_zh": "她想尝我常吃的那一碗，我们说好一起去吃。",
+            "note_en": "She wants to try the noodles I often eat — we've agreed to go together.",
             "done": false
           },
           {
@@ -425,6 +425,14 @@
             "en": "Pick Out a Necklace",
             "note_zh": "她想挑一条小天鹅项链，再一起戴上看看。",
             "note_en": "She wants to pick a swan necklace and try it on together.",
+            "done": false
+          },
+          {
+            "id": "shop-03",
+            "zh": "Charles & Keith 蕾丝包",
+            "en": "Charles & Keith Lace Bag",
+            "note_zh": "她发来粉色蕾丝款，说想要这个品牌的包包。",
+            "note_en": "She sent a pink lace style — a Charles & Keith bag she wants.",
             "done": false
           }
         ]
