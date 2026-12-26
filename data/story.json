@@ -141,8 +141,8 @@
       "en": "The places you invited me to, the flavors we want to try together, and the little things we want to do — all in one list. We'll check them off together, one by one."
     },
     "hint": {
-      "zh": "勾选只保存在当前设备",
-      "en": "Checkmarks are saved on this device only"
+      "zh": "勾选会在我们的手机和电脑间同步",
+      "en": "Checkmarks sync across our phones and computers"
     },
     "groups": [
       {

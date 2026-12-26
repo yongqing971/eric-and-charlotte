@@ -224,7 +224,7 @@ h2 .h2-en{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.03em;o
       <div class="progress-row"><span>已打卡</span><strong data-todo-count>0</strong><span class="of">/ <span data-todo-total>41</span></span><span class="progress-en">Checked</span></div>
       <div class="progress-track"><span id="todo-bar"></span></div>
     </div>
-    <p class="todo-hint">勾选只保存在当前设备<span class="en-sub">Checkmarks are saved on this device only</span></p>
+    <p class="todo-hint"><span id="todo-sync-hint">勾选会在我们的手机和电脑间同步</span><span class="en-sub" id="todo-sync-hint-en">Checkmarks sync across our phones and computers</span></p>
     <div class="group-cards"><button type="button" class="group-card" data-goto-group="food"><span class="gc-label">吃</span><span class="gc-en">Eat</span><span class="gc-count">15 件</span></button><button type="button" class="group-card" data-goto-group="drinks"><span class="gc-label">喝</span><span class="gc-en">Drink</span><span class="gc-count">10 件</span></button><button type="button" class="group-card" data-goto-group="do"><span class="gc-label">玩</span><span class="gc-en">Do</span><span class="gc-count">6 件</span></button><button type="button" class="group-card" data-goto-group="shop"><span class="gc-label">买</span><span class="gc-en">Shop</span><span class="gc-count">3 件</span></button><button type="button" class="group-card" data-goto-group="future"><span class="gc-label">2027 中国行</span><span class="gc-en">China 2027</span><span class="gc-count">7 件</span></button></div>
     <div class="cover-cta">
       <button type="button" class="btn primary" data-next data-next-label="下一页" data-end-label="回到开头"><span class="pager-label">开始看清单</span><span class="btn-en">Start</span> →</button>
@@ -468,17 +468,53 @@ function initDeck(){
 (function(){
   initDeck();
   (function(){
-    var KEY = 'op-todo-v1';
+    var KEY = 'op-todo-v2';
+    var LEGACY_KEY = 'op-todo-v1';
+    var PENDING_KEY = 'op-todo-pending-v2';
+    var MIGRATED_KEY = 'op-todo-migrated-v2';
+    var API = 'https://mantledb.sh/v2/qs-todo-67ec78cfe2ace7a093dc/state';
+    var HINT_ZH = '勾选会在我们的手机和电脑间同步';
+    var HINT_EN = 'Checkmarks sync across our phones and computers';
+    var OFFLINE_ZH = '暂时连不上同步，勾选已先保存在这台设备，联网后会自动同步';
+    var OFFLINE_EN = 'Sync is offline for now — checkmarks are saved on this device and will sync once back online.';
     var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-todo-id]'));
     if(!boxes.length) return;
+    var byId = {};
+    boxes.forEach(function(b){ byId[b.getAttribute('data-todo-id')] = b; });
     var countEls = Array.prototype.slice.call(document.querySelectorAll('[data-todo-count]'));
     var totalEls = Array.prototype.slice.call(document.querySelectorAll('[data-todo-total]'));
     var bar = document.getElementById('todo-bar');
-    function read(){
-      try{ return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; }catch(e){ return {}; }
+    var hintZhEl = document.getElementById('todo-sync-hint');
+    var hintEnEl = document.getElementById('todo-sync-hint-en');
+    var stateDone = {};
+    var pending = {};
+    var pushing = null;
+    var syncing = false;
+    var hintOffline = null;
+
+    function has(obj, key){ return Object.prototype.hasOwnProperty.call(obj, key); }
+    function each(obj, fn){ Object.keys(obj || {}).forEach(function(k){ fn(k, obj[k]); }); }
+    function readRaw(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+    function writeRaw(key, val){ try{ localStorage.setItem(key, val); }catch(e){} }
+    function readJSON(key, fallback){
+      try{
+        var raw = localStorage.getItem(key);
+        if(!raw) return fallback;
+        var val = JSON.parse(raw);
+        return (val && typeof val === 'object') ? val : fallback;
+      }catch(e){ return fallback; }
     }
-    function write(m){
-      try{ localStorage.setItem(KEY, JSON.stringify(m)); }catch(e){}
+    function writeJSON(key, val){ writeRaw(key, JSON.stringify(val)); }
+    function cleanDone(obj){
+      var out = {};
+      each(obj, function(k, v){ if(has(byId, k) && typeof v === 'boolean') out[k] = v; });
+      return out;
+    }
+    function setHint(offline){
+      if(hintOffline === offline) return;
+      hintOffline = offline;
+      if(hintZhEl) hintZhEl.textContent = offline ? OFFLINE_ZH : HINT_ZH;
+      if(hintEnEl) hintEnEl.textContent = offline ? OFFLINE_EN : HINT_EN;
     }
     function paintBox(b){
       var item = b.closest ? b.closest('.todo-item') : b.parentNode;
@@ -490,21 +526,140 @@ function initDeck(){
       totalEls.forEach(function(el){ el.textContent = boxes.length; });
       if(bar) bar.style.width = (boxes.length ? (n / boxes.length * 100) : 0) + '%';
     }
-    var saved = read();
+    function paint(){
+      boxes.forEach(function(b){
+        var id = b.getAttribute('data-todo-id');
+        var val = has(stateDone, id) ? stateDone[id] : (b.getAttribute('data-done') === '1');
+        b.checked = !!val;
+        paintBox(b);
+      });
+      updateCount();
+    }
+    function saveCache(){ writeJSON(KEY, {done: stateDone}); }
+    function pendingKeys(){ return Object.keys(pending); }
+    function isOffline(){ return typeof navigator !== 'undefined' && navigator.onLine === false; }
+    function fetchTimeout(url, opts, ms){
+      opts = opts || {};
+      var ctrl = null;
+      if(typeof AbortController !== 'undefined'){
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+      }
+      var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, ms || 9000);
+      return fetch(url, opts).then(function(res){
+        clearTimeout(timer);
+        return res;
+      }, function(err){
+        clearTimeout(timer);
+        throw err;
+      });
+    }
+    function pushPending(){
+      var ids = pendingKeys();
+      if(!ids.length) return Promise.resolve(true);
+      if(isOffline()){ setHint(true); return Promise.resolve(false); }
+      if(pushing) return pushing;
+      var snapshot = {};
+      ids.forEach(function(id){ snapshot[id] = !!pending[id]; });
+      pushing = fetchTimeout(API, {
+        method: 'PATCH',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({done: snapshot, updated_at: new Date().toISOString()}),
+        cache: 'no-store'
+      }, 9000).then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        ids.forEach(function(id){
+          if(has(pending, id) && pending[id] === snapshot[id]) delete pending[id];
+        });
+        writeJSON(PENDING_KEY, pending);
+        setHint(false);
+        return true;
+      }).catch(function(){
+        setHint(true);
+        return false;
+      }).then(function(ok){
+        pushing = null;
+        if(ok && pendingKeys().length) return pushPending();
+        return ok;
+      });
+      return pushing;
+    }
+    function migrateLegacyIfNeeded(remoteDone){
+      if(readRaw(MIGRATED_KEY)) return false;
+      writeRaw(MIGRATED_KEY, '1');
+      var legacy = cleanDone(readJSON(LEGACY_KEY, {}));
+      if(!Object.keys(remoteDone).length && Object.keys(legacy).length){
+        var changed = false;
+        each(legacy, function(id, val){
+          if(val === true && !has(pending, id)){
+            pending[id] = true;
+            stateDone[id] = true;
+            changed = true;
+          }
+        });
+        if(changed){
+          writeJSON(PENDING_KEY, pending);
+          saveCache();
+        }
+        return changed;
+      }
+      return false;
+    }
+    function applyRemote(remoteDone){
+      var next = {};
+      each(byId, function(id){
+        if(has(pending, id)) next[id] = !!pending[id];
+        else if(has(remoteDone, id)) next[id] = !!remoteDone[id];
+        else next[id] = false;
+      });
+      stateDone = next;
+      saveCache();
+      paint();
+    }
+    function syncNow(){
+      if(syncing) return;
+      if(isOffline()){ setHint(true); return; }
+      syncing = true;
+      pushPending().then(function(ok){
+        if(!ok) return null;
+        return fetchTimeout(API + '?t=' + Date.now(), {cache: 'no-store'}, 9000).then(function(res){
+          if(!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        }).then(function(data){
+          var remoteDone = cleanDone(data && data.done);
+          var migrated = migrateLegacyIfNeeded(remoteDone);
+          applyRemote(remoteDone);
+          setHint(false);
+          if(migrated) return pushPending();
+        });
+      }).catch(function(){
+        setHint(true);
+      }).then(function(){ syncing = false; });
+    }
+
+    var cached = cleanDone(readJSON(KEY, {}).done);
+    pending = cleanDone(readJSON(PENDING_KEY, {}));
+    stateDone = cached;
+    each(pending, function(id, val){ stateDone[id] = val; });
+    paint();
+
     boxes.forEach(function(b){
       var id = b.getAttribute('data-todo-id');
-      if(Object.prototype.hasOwnProperty.call(saved, id)) b.checked = !!saved[id];
-      else b.checked = b.getAttribute('data-done') === '1';
-      paintBox(b);
       b.addEventListener('change', function(){
-        var m = read();
-        m[id] = b.checked;
-        write(m);
+        stateDone[id] = b.checked;
+        pending[id] = b.checked;
+        saveCache();
+        writeJSON(PENDING_KEY, pending);
         paintBox(b);
         updateCount();
+        pushPending();
       });
     });
-    updateCount();
+
+    syncNow();
+    setInterval(function(){ if(!document.hidden) syncNow(); }, 20000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) syncNow(); });
+    window.addEventListener('online', function(){ syncNow(); });
   })();
 })();
 </script>
