@@ -6,22 +6,22 @@
     "firstMeet": "2026-12-22"
   },
   "messages": {
-    "total": 61638
+    "total": 61785
   },
   "calls": {
     "first_date": "2026-10-08",
     "first_duration_sec": 993,
-    "latest_date": "2026-12-25",
-    "total_records": 69,
-    "connected": 61,
+    "latest_date": "2026-12-26",
+    "total_records": 71,
+    "connected": 62,
     "interrupted": 1,
-    "missed": 7,
-    "days_with_records": 38,
-    "connected_duration_sec": 264773,
-    "total_duration_sec": 267363,
-    "average_connected_sec": 4341,
+    "missed": 8,
+    "days_with_records": 39,
+    "connected_duration_sec": 269187,
+    "total_duration_sec": 271777,
+    "average_connected_sec": 4342,
     "longest_duration_sec": 22572,
     "longest_date": "2026-11-25"
   },
-  "updated_at": "2026-12-26T12:09:50+08:00"
+  "updated_at": "2026-12-26T18:08:34+08:00"
 }
