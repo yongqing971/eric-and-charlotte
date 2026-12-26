@@ -413,7 +413,7 @@ function initDeck(){
     var t = today();
     var m = Math.round((t - parse(A.met))/DAY);
     var g = Math.round((t - parse(A.together))/DAY);
-    var f = Math.round((parse(A.nextMeet) - t)/DAY);
+    var f = Math.round((parse(A.nextMeet) - t)/DAY) - 1;
     var met = document.querySelector('[data-live="metDays"]');
     var tog = document.querySelector('[data-live="togetherDays"]');
     var tom = document.querySelector('[data-live="nextMeet"]');
