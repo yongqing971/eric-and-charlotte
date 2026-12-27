@@ -7,22 +7,22 @@
     "nextMeet": "2027-01-18"
   },
   "messages": {
-    "total": 62043
+    "total": 62219
   },
   "calls": {
     "first_date": "2026-10-08",
     "first_duration_sec": 993,
-    "latest_date": "2026-12-26",
-    "total_records": 71,
-    "connected": 62,
+    "latest_date": "2026-12-27",
+    "total_records": 72,
+    "connected": 63,
     "interrupted": 1,
     "missed": 8,
-    "days_with_records": 39,
-    "connected_duration_sec": 269187,
-    "total_duration_sec": 271777,
-    "average_connected_sec": 4342,
+    "days_with_records": 40,
+    "connected_duration_sec": 278674,
+    "total_duration_sec": 281264,
+    "average_connected_sec": 4423,
     "longest_duration_sec": 22572,
     "longest_date": "2026-11-25"
   },
-  "updated_at": "2026-12-26T22:14:04+08:00"
+  "updated_at": "2026-12-27T12:09:37+08:00"
 }
