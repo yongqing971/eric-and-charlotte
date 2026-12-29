@@ -4,7 +4,7 @@
     "met": "2026-09-02",
     "together": "2026-10-08",
     "firstMeet": "2026-12-22",
-    "nextMeet": "2027-01-17"
+    "nextMeet": "2027-01-24"
   },
   "messages": {
     "total": 63025
@@ -24,5 +24,5 @@
     "longest_duration_sec": 22572,
     "longest_date": "2026-11-25"
   },
-  "updated_at": "2026-12-29T10:26:03+08:00"
+  "updated_at": "2026-12-29T11:32:10+08:00"
 }
