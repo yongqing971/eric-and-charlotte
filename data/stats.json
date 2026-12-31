@@ -13,16 +13,16 @@
     "first_date": "2026-10-08",
     "first_duration_sec": 993,
     "latest_date": "2026-12-31",
-    "total_records": 80,
-    "connected": 69,
+    "total_records": 81,
+    "connected": 70,
     "interrupted": 1,
     "missed": 10,
     "days_with_records": 44,
-    "connected_duration_sec": 315281,
-    "total_duration_sec": 317871,
-    "average_connected_sec": 4569,
+    "connected_duration_sec": 316509,
+    "total_duration_sec": 319099,
+    "average_connected_sec": 4522,
     "longest_duration_sec": 22572,
     "longest_date": "2026-11-25"
   },
-  "updated_at": "2026-12-31T22:10:23+08:00"
+  "updated_at": "2026-12-31T22:11:58+08:00"
 }
