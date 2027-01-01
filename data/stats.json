@@ -7,7 +7,7 @@
     "nextMeet": "2027-01-24"
   },
   "messages": {
-    "total": 65239
+    "total": 65324
   },
   "calls": {
     "first_date": "2026-10-08",
@@ -24,5 +24,5 @@
     "longest_duration_sec": 22572,
     "longest_date": "2026-11-25"
   },
-  "updated_at": "2027-01-01T18:20:06+08:00"
+  "updated_at": "2027-01-01T22:11:52+08:00"
 }
